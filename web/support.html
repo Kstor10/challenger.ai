@@ -1,0 +1,204 @@
+<main>
+    <div class="page-container support-page">
+        <div class="page-header">
+            <h1>Support <span class="highlight">Center</span></h1>
+            <p class="subtitle">We're here to help you succeed on your challenge journey</p>
+        </div>
+        
+        <div class="support-container">
+            <div class="support-sidebar">
+                <div class="support-nav">
+                    <h3>Support Categories</h3>
+                    <ul>
+                        <li><a href="#faq" class="active">Frequently Asked Questions</a></li>
+                        <li><a href="#account">Account Issues</a></li>
+                        <li><a href="#challenges">Challenge Problems</a></li>
+                        <li><a href="#payments">Payments & CHC</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="support-content">
+                <section id="faq" class="support-section active">
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <h3>What is Challenger.AI?</h3>
+                        <div class="faq-answer">
+                            <p>Challenger.AI is a platform that provides personalized daily challenges to help you improve your life, build habits, and reach your goals. Complete challenges to earn Challenge Coins (CHC) which can be used to purchase items in our marketplace.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>How do I get started?</h3>
+                        <div class="faq-answer">
+                            <p>Simply create an account, complete the onboarding process to tell us about your interests and goals, and you'll receive your first personalized challenge immediately. Accept the challenge, complete it, and verify your completion to earn rewards!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>What are Challenge Coins (CHC)?</h3>
+                        <div class="faq-answer">
+                            <p>Challenge Coins (CHC) are our virtual currency that you earn by completing challenges. Use CHC to purchase items in the marketplace like streak protectors, premium challenge packs, avatar customizations, and more.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>What types of challenges are available?</h3>
+                        <div class="faq-answer">
+                            <p>We offer three main types of challenges:</p>
+                            <ul>
+                                <li><strong>Physical</strong>: Exercise, movement, and health-related challenges</li>
+                                <li><strong>Mental</strong>: Learning, focus, and cognitive improvement challenges</li>
+                                <li><strong>Growth</strong>: Personal development, social, and skill-building challenges</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3>What if I can't complete a challenge?</h3>
+                        <div class="faq-answer">
+                            <p>You can request a new challenge if the current one doesn't work for you. However, this will reset your daily challenge allocation. If you miss a day, you'll lose your streak unless you have a Streak Shield from the marketplace.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="contact" class="support-section">
+                    <h2>Contact Us</h2>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon email"></div>
+                            <h3>Email Support</h3>
+                            <p>For general inquiries and non-urgent issues:</p>
+                            <a href="mailto:support@challenger.ai" class="contact-link">support@challenger.ai</a>
+                            <p class="response-time">Response time: 24-48 hours</p>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon chat"></div>
+                            <h3>Live Chat</h3>
+                            <p>For immediate assistance during business hours:</p>
+                            <button class="start-chat-btn">Start Live Chat</button>
+                            <p class="availability">Available: Mon-Fri, 9am-6pm EST</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Send us a message</h3>
+                        <form id="support-form">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <select id="subject" name="subject">
+                                    <option value="account">Account Issue</option>
+                                    <option value="challenge">Challenge Problem</option>
+                                    <option value="payment">Payment/CHC Issue</option>
+                                    <option value="feedback">Feedback/Suggestion</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Support navigation
+    const navLinks = document.querySelectorAll('.support-nav a');
+    const supportSections = document.querySelectorAll('.support-section');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get the target section ID
+            const targetId = this.getAttribute('href').substring(1);
+            
+            // Remove active class from all sections and links
+            supportSections.forEach(section => section.classList.remove('active'));
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Add active class to target section and clicked link
+            document.getElementById(targetId).classList.add('active');
+            this.classList.add('active');
+        });
+    });
+    
+    // FAQ accordions
+    const faqItems = document.querySelectorAll('.faq-item h3');
+    
+    faqItems.forEach(item => {
+        item.addEventListener('click', function() {
+            this.parentElement.classList.toggle('active');
+        });
+    });
+    
+    // Form submission handling
+    const supportForm = document.getElementById('support-form');
+    
+    if (supportForm) {
+        supportForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real app, you would submit this data to your backend
+            // For demo purposes, we'll just show a success message
+            
+            const formData = new FormData(supportForm);
+            let formValues = {};
+            
+            for (let [key, value] of formData.entries()) {
+                formValues[key] = value;
+            }
+            
+            console.log('Form submitted:', formValues);
+            
+            // Show success message
+            supportForm.innerHTML = `
+                <div class="success-message">
+                    <h3>Message Sent!</h3>
+                    <p>Thank you for contacting us. We'll respond to your inquiry within 24-48 hours.</p>
+                </div>
+            `;
+        });
+    }
+    
+    // Live chat button functionality
+    const chatButton = document.querySelector('.start-chat-btn');
+    
+    if (chatButton) {
+        chatButton.addEventListener('click', function() {
+            // In a real app, this would open your chat widget
+            // For demo purposes, let's show a message
+            alert('Live chat would launch here in the production version!');
+            
+            // Alternative: activate the AI chat by clicking the global chat button
+            const aiChatButton = document.querySelector('.ai-chat-button');
+            if (aiChatButton) {
+                aiChatButton.click();
+            }
+        });
+    }
+});
+</script> 

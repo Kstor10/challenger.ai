@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Started - ChallengerAI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Onboarding specific styles */
+        .onboarding-container {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .onboarding-header {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .onboarding-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        .onboarding-header p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+        
+        .onboarding-stepper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 700px;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            z-index: 1;
+        }
+        
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(20, 20, 30, 0.8);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step.active .step-number {
+            background: linear-gradient(90deg, #0f3 0%, #0ff 100%);
+            color: #111;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        
+        .step.completed .step-number {
+            background: rgba(0, 255, 255, 0.3);
+            color: #111;
+        }
+        
+        .step-label {
+            font-family: 'Chakra Petch', sans-serif;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .step.active .step-label {
+            color: #0ff;
+        }
+        
+        .step.completed .step-label {
+            color: rgba(0, 255, 255, 0.7);
+        }
+        
+        .step-connector {
+            position: absolute;
+            top: 17px;
+            left: calc(50% + 20px);
+            height: 2px;
+            background: rgba(0, 255, 255, 0.2);
+            width: calc(100% - 40px);
+            z-index: 1;
+        }
+        
+        .step:last-child .step-connector {
+            display: none;
+        }
+        
+        .step.completed .step-connector {
+            background: rgba(0, 255, 255, 0.5);
+        }
+        
+        .onboarding-content {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        .step-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #0ff;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+        
+        .step-description {
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        .challenge-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .challenge-type {
+            background: rgba(30, 30, 40, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .challenge-type:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        .challenge-type.selected {
+            border: 2px solid #0ff;
+            background: rgba(0, 255, 255, 0.1);
+        }
+        
+        .challenge-type-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .challenge-type-name {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .challenge-type-desc {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .preference-row {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .preference-col {
+            flex: 1;
+            padding: 0 10px;
+        }
+        
+        .pref-label {
+            font-family: 'Chakra Petch', sans-serif;
+            color: #fff;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .pref-select {
+            width: 100%;
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+        
+        .avatar-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .avatar-option {
+            cursor: pointer;
+            border-radius: 50%;
+            overflow: hidden;
+            width: 80px;
+            height: 80px;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+        }
+        
+        .avatar-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .avatar-option.selected {
+            border-color: #0ff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        
+        .avatar-option img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .notification-option {
+            background: rgba(30, 30, 40, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .notification-info {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .notification-desc {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: #0f3;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .completion-message {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .button-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .back-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .next-button {
+            background: linear-gradient(90deg, #0f3 0%, #0ff 100%);
+            color: #111;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .next-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        
+        .skip-link {
+            color: rgba(0, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-family: 'Chakra Petch', sans-serif;
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .skip-link:hover {
+            color: #0ff;
+        }
+        
+        /* Start challenge preview */
+        .challenge-preview {
+            background: rgba(30, 30, 40, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .challenge-preview-header {
+            font-family: 'Orbitron', sans-serif;
+            color: #0ff;
+            margin-bottom: 15px;
+        }
+        
+        .challenge-card {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .challenge-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        
+        .challenge-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .challenge-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .challenge-type-tag {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #0ff;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">CHALLENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <div class="onboarding-container">
+                <div class="onboarding-header">
+                    <h1>WELCOME TO CHALLENGER<span style="color: #0ff;">.AI</span></h1>
+                    <p>Let's set up your profile to get the most out of your challenge experience</p>
+                </div>
+                
+                <div class="onboarding-stepper">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Challenge Preferences</div>
+                        <div class="step-connector"></div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Profile Setup</div>
+                        <div class="step-connector"></div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Notifications</div>
+                        <div class="step-connector"></div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Get Started</div>
+                    </div>
+                </div>
+                
+                <div class="onboarding-content">
+                    <!-- Step 1: Challenge Preferences -->
+                    <div class="step-content active" data-step="1">
+                        <h2 class="step-title">Choose Your Challenge Types</h2>
+                        <p class="step-description">Select the types of challenges you're interested in. You can choose multiple categories to create a balanced challenge experience.</p>
+                        
+                        <div class="challenge-type-grid">
+                            <div class="challenge-type selected" data-type="physical">
+                                <div class="challenge-type-icon">💪</div>
+                                <div class="challenge-type-name">Physical</div>
+                                <div class="challenge-type-desc">Fitness, exercise, and physical health challenges</div>
+                            </div>
+                            <div class="challenge-type selected" data-type="mental">
+                                <div class="challenge-type-icon">🧠</div>
+                                <div class="challenge-type-name">Mental</div>
+                                <div class="challenge-type-desc">Cognitive, focus, and mindfulness challenges</div>
+                            </div>
+                            <div class="challenge-type selected" data-type="growth">
+                                <div class="challenge-type-icon">📈</div>
+                                <div class="challenge-type-name">Growth</div>
+                                <div class="challenge-type-desc">Learning, skill-building, and personal development</div>
+                            </div>
+                            <div class="challenge-type" data-type="social">
+                                <div class="challenge-type-icon">🤝</div>
+                                <div class="challenge-type-name">Social</div>
+                                <div class="challenge-type-desc">Connection, communication, and social skills</div>
+                            </div>
+                            <div class="challenge-type" data-type="creative">
+                                <div class="challenge-type-icon">🎨</div>
+                                <div class="challenge-type-name">Creative</div>
+                                <div class="challenge-type-desc">Artistic expression and creative thinking</div>
+                            </div>
+                            <div class="challenge-type" data-type="lifestyle">
+                                <div class="challenge-type-icon">🌿</div>
+                                <div class="challenge-type-name">Lifestyle</div>
+                                <div class="challenge-type-desc">Habits, routines, and lifestyle improvements</div>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-row">
+                            <div class="preference-col">
+                                <label class="pref-label">Challenge Difficulty</label>
+                                <select class="pref-select" id="difficulty">
+                                    <option value="easy">Easy - I'm just getting started</option>
+                                    <option value="medium" selected>Medium - Moderately challenging</option>
+                                    <option value="hard">Hard - Push my limits</option>
+                                    <option value="extreme">Extreme - Maximum challenge</option>
+                                </select>
+                            </div>
+                            <div class="preference-col">
+                                <label class="pref-label">Challenge Frequency</label>
+                                <select class="pref-select" id="frequency">
+                                    <option value="daily" selected>Daily - One challenge each day</option>
+                                    <option value="weekdays">Weekdays Only - Monday through Friday</option>
+                                    <option value="custom">Custom - Set my own schedule</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="button-row">
+                            <button class="back-button" disabled>BACK</button>
+                            <button class="next-button" data-next="2">NEXT: PROFILE SETUP</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Profile Setup -->
+                    <div class="step-content" data-step="2">
+                        <h2 class="step-title">Create Your Profile</h2>
+                        <p class="step-description">Personalize your experience with a username and avatar that represents you.</p>
+                        
+                        <div class="form-group">
+                            <label class="pref-label">Display Name</label>
+                            <input type="text" class="form-input" id="display-name" placeholder="Choose a display name" value="ShadowRunner">
+                            <div class="field-info">This name will be visible to other users and on the leaderboard</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="pref-label">Choose Your Avatar</label>
+                            <div class="avatar-selection">
+                                <div class="avatar-option selected">
+                                    <img src="https://i.pravatar.cc/150?img=12" alt="Avatar 1">
+                                </div>
+                                <div class="avatar-option">
+                                    <img src="https://i.pravatar.cc/150?img=11" alt="Avatar 2">
+                                </div>
+                                <div class="avatar-option">
+                                    <img src="https://i.pravatar.cc/150?img=13" alt="Avatar 3">
+                                </div>
+                                <div class="avatar-option">
+                                    <img src="https://i.pravatar.cc/150?img=19" alt="Avatar 4">
+                                </div>
+                                <div class="avatar-option">
+                                    <img src="https://i.pravatar.cc/150?img=15" alt="Avatar 5">
+                                </div>
+                                <div class="avatar-option">
+                                    <img src="https://i.pravatar.cc/150?img=67" alt="Avatar 6">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="pref-label">About Me (Optional)</label>
+                            <textarea class="form-input" rows="3" placeholder="Tell us a bit about yourself"></textarea>
+                            <div class="field-info">Maximum 150 characters</div>
+                        </div>
+                        
+                        <div class="button-row">
+                            <button class="back-button" data-back="1">BACK</button>
+                            <button class="next-button" data-next="3">NEXT: NOTIFICATION SETTINGS</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Notifications -->
+                    <div class="step-content" data-step="3">
+                        <h2 class="step-title">Notification Preferences</h2>
+                        <p class="step-description">Choose how and when you'd like to be reminded about your challenges.</p>
+                        
+                        <div class="notification-option">
+                            <div class="notification-info">
+                                <div class="notification-title">Daily Challenge Reminders</div>
+                                <div class="notification-desc">Receive a reminder when your daily challenges are available</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-option">
+                            <div class="notification-info">
+                                <div class="notification-title">Challenge Completion Reminder</div>
+                                <div class="notification-desc">Reminder to complete your challenge before the day ends</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-option">
+                            <div class="notification-info">
+                                <div class="notification-title">Achievement Notifications</div>
+                                <div class="notification-desc">Get notified when you earn badges and achievements</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-option">
+                            <div class="notification-info">
+                                <div class="notification-title">Community Updates</div>
+                                <div class="notification-desc">Updates about new features and community events</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="pref-label">Preferred Reminder Time</label>
+                            <input type="time" class="form-input" value="08:00" id="reminder-time">
+                            <div class="field-info">When would you like to receive your daily challenge?</div>
+                        </div>
+                        
+                        <div class="button-row">
+                            <button class="back-button" data-back="2">BACK</button>
+                            <button class="next-button" data-next="4">NEXT: GET STARTED</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Get Started -->
+                    <div class="step-content" data-step="4">
+                        <div class="completion-message">
+                            <div class="success-icon">✓</div>
+                            <h2 class="step-title">You're All Set!</h2>
+                            <p class="step-description">Your profile is ready and your first challenge awaits. Get ready to start your journey!</p>
+                        </div>
+                        
+                        <div class="challenge-preview">
+                            <h3 class="challenge-preview-header">Your First Challenge</h3>
+                            <div class="challenge-card">
+                                <div class="challenge-title">Morning Meditation</div>
+                                <div class="challenge-desc">Start your day with a 5-minute meditation session to clear your mind and prepare for the day ahead.</div>
+                                <div class="challenge-meta">
+                                    <span class="challenge-type-tag">Mental</span>
+                                    <span class="challenge-difficulty">Difficulty: Easy</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="button-row">
+                            <button class="back-button" data-back="3">BACK</button>
+                            <a href="index.html" class="next-button">START MY JOURNEY</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="index.html" class="skip-link">Skip onboarding and go directly to dashboard</a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation between steps
+            const steps = document.querySelectorAll('.step');
+            const stepContents = document.querySelectorAll('.step-content');
+            const nextButtons = document.querySelectorAll('.next-button');
+            const backButtons = document.querySelectorAll('.back-button');
+            
+            // Function to show a specific step
+            function showStep(stepNumber) {
+                // Update step indicators
+                steps.forEach(step => {
+                    const stepNum = parseInt(step.dataset.step);
+                    step.classList.remove('active');
+                    if (stepNum < stepNumber) {
+                        step.classList.add('completed');
+                    } else if (stepNum === stepNumber) {
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('completed');
+                    }
+                });
+                
+                // Show the correct content
+                stepContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (parseInt(content.dataset.step) === stepNumber) {
+                        content.classList.add('active');
+                    }
+                });
+            }
+            
+            // Next button click handlers
+            nextButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const nextStep = parseInt(this.dataset.next);
+                    if (nextStep) {
+                        showStep(nextStep);
+                    }
+                });
+            });
+            
+            // Back button click handlers
+            backButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.disabled) return;
+                    
+                    const prevStep = parseInt(this.dataset.back);
+                    if (prevStep) {
+                        showStep(prevStep);
+                    }
+                });
+            });
+            
+            // Challenge type selection
+            const challengeTypes = document.querySelectorAll('.challenge-type');
+            challengeTypes.forEach(type => {
+                type.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                });
+            });
+            
+            // Avatar selection
+            const avatars = document.querySelectorAll('.avatar-option');
+            avatars.forEach(avatar => {
+                avatar.addEventListener('click', function() {
+                    avatars.forEach(a => a.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

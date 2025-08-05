@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - ChallengerAI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">CHALLENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenges.html">Challenges</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="marketplace.html" class="active">Marketplace</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div class="chc-balance">
+                    <span class="currency-icon">CHC</span>
+                    <span class="balance-amount">127</span>
+                </div>
+                <div class="user-avatar" id="profile-dropdown-trigger">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                    <div class="profile-dropdown">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" id="logout-button">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="page-header">
+                <h1>CHALLENGE <span class="highlight">MARKETPLACE</span></h1>
+                <div class="filter-controls">
+                    <select id="market-category">
+                        <option value="all">All Items</option>
+                        <option value="challenges">Challenge Packs</option>
+                        <option value="boosters">Boosters</option>
+                        <option value="cosmetics">Cosmetics</option>
+                        <option value="premium">Premium Items</option>
+                    </select>
+                    <select id="market-sort">
+                        <option value="popular">Most Popular</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="newest">Newest</option>
+                    </select>
+                </div>
+            </div>
+
+            <section class="market-balances">
+                <div class="wallet-card">
+                    <div class="wallet-header">
+                        <h3>YOUR WALLET</h3>
+                    </div>
+                    <div class="wallet-details">
+                        <div class="token-balance">
+                            <div class="token-icon chc"></div>
+                            <div class="token-info">
+                                <div class="token-name">ChallengeCoin (CHC)</div>
+                                <div class="token-value">127</div>
+                            </div>
+                        </div>
+                        <div class="wallet-actions">
+                            <button class="action-button buy-chc">BUY CHC</button>
+                            <button class="action-button transaction-history">HISTORY</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-items">
+                <div class="section-header">
+                    <h2>FEATURED <span class="highlight">ITEMS</span></h2>
+                </div>
+                <div class="featured-slider">
+                    <div class="featured-item">
+                        <div class="featured-badge">NEW</div>
+                        <div class="featured-image">
+                            <img src="https://i.imgur.com/X4TDjOI.png" alt="VIP Challenge Pack">
+                        </div>
+                        <div class="featured-content">
+                            <h3>VIP Challenge Pack</h3>
+                            <p>Get exclusive access to our premium challenge collection. These high-reward challenges are designed by top performers and fitness experts.</p>
+                            <div class="featured-details">
+                                <div class="feature-bullet">
+                                    <span class="bullet-icon">✓</span>
+                                    <span>30-day access</span>
+                                </div>
+                                <div class="feature-bullet">
+                                    <span class="bullet-icon">✓</span>
+                                    <span>2x CHC rewards</span>
+                                </div>
+                                <div class="feature-bullet">
+                                    <span class="bullet-icon">✓</span>
+                                    <span>AI-personalized selection</span>
+                                </div>
+                            </div>
+                            <div class="featured-price">
+                                <div class="price-tag">75 CHC</div>
+                                <button class="buy-button">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="market-categories">
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="challenge-packs">Challenge Packs</button>
+                    <button class="category-tab" data-category="boosters">Boosters</button>
+                    <button class="category-tab" data-category="cosmetics">Cosmetics</button>
+                    <button class="category-tab" data-category="premium">Premium</button>
+                </div>
+
+                <div class="category-content active" id="challenge-packs">
+                    <div class="market-grid">
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/X4TDjOI.png" alt="Premium Challenge Pack">
+                            </div>
+                            <h3>Premium Challenge Pack</h3>
+                            <p class="item-description">Exclusive high-reward challenges for 7 days</p>
+                            <div class="item-price">25 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/ijyWbQZ.png" alt="Physical Challenge Bundle">
+                            </div>
+                            <h3>Physical Challenge Bundle</h3>
+                            <p class="item-description">Focus on fitness with specialized physical challenges</p>
+                            <div class="item-price">20 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/OJ7MIk9.png" alt="Mental Challenge Bundle">
+                            </div>
+                            <h3>Mental Challenge Bundle</h3>
+                            <p class="item-description">Enhance cognitive abilities with brain-focused challenges</p>
+                            <div class="item-price">20 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/v1JsSqQ.png" alt="Growth Challenge Bundle">
+                            </div>
+                            <h3>Growth Challenge Bundle</h3>
+                            <p class="item-description">Personal development challenges for self-improvement</p>
+                            <div class="item-price">20 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-content" id="boosters">
+                    <div class="market-grid">
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/5YrDTX6.png" alt="Streak Shield">
+                            </div>
+                            <h3>Streak Shield</h3>
+                            <p class="item-description">Protect your streak for one missed day</p>
+                            <div class="item-price">15 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/fWUhiwS.png" alt="Double XP Booster">
+                            </div>
+                            <h3>Double XP Booster</h3>
+                            <p class="item-description">Earn 2x XP for all challenges for 3 days</p>
+                            <div class="item-price">30 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/p8OYxmH.png" alt="CHC Multiplier">
+                            </div>
+                            <h3>CHC Multiplier</h3>
+                            <p class="item-description">Earn 1.5x CHC rewards for 7 days</p>
+                            <div class="item-price">35 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/K9jIaGa.png" alt="Challenge Reroll">
+                            </div>
+                            <h3>Challenge Reroll Bundle</h3>
+                            <p class="item-description">5 tokens to reroll challenges when you want new ones</p>
+                            <div class="item-price">10 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-content" id="cosmetics">
+                    <div class="market-grid">
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/pQ1UCjK.png" alt="Neon Avatar Frame">
+                            </div>
+                            <h3>Neon Avatar Frame</h3>
+                            <p class="item-description">Limited edition profile enhancement</p>
+                            <div class="item-price">50 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/gJACqMn.png" alt="Cyberpunk Username Color">
+                            </div>
+                            <h3>Cyberpunk Username Color</h3>
+                            <p class="item-description">Make your username stand out with neon gradient colors</p>
+                            <div class="item-price">40 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/Xgfu0zL.png" alt="Achievement Showcase">
+                            </div>
+                            <h3>Achievement Showcase</h3>
+                            <p class="item-description">Special profile section to display your top achievements</p>
+                            <div class="item-price">35 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item">
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/XDXsVgU.png" alt="Custom Background">
+                            </div>
+                            <h3>Custom Profile Background</h3>
+                            <p class="item-description">Personalize your profile page with exclusive backgrounds</p>
+                            <div class="item-price">45 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-content" id="premium">
+                    <div class="market-grid">
+                        <div class="market-item premium">
+                            <div class="premium-badge">ELITE</div>
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/6PPXwSb.png" alt="Elite Membership">
+                            </div>
+                            <h3>Elite Membership</h3>
+                            <p class="item-description">Unlock all premium features for 30 days</p>
+                            <div class="item-price">100 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item premium">
+                            <div class="premium-badge">RARE</div>
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/VGJhpAi.png" alt="AI Challenge Creator">
+                            </div>
+                            <h3>AI Challenge Creator</h3>
+                            <p class="item-description">Create custom challenges with our AI assistant</p>
+                            <div class="item-price">80 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item premium">
+                            <div class="premium-badge">EXCLUSIVE</div>
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/xdBpppU.png" alt="Solana NFT Badge">
+                            </div>
+                            <h3>Solana NFT Badge</h3>
+                            <p class="item-description">Verify your achievements with a blockchain NFT</p>
+                            <div class="item-price">150 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                        <div class="market-item premium">
+                            <div class="premium-badge">LIMITED</div>
+                            <div class="item-image">
+                                <img src="https://i.imgur.com/Ybn7fZY.png" alt="Personal Coach Access">
+                            </div>
+                            <h3>Personal Coach Access</h3>
+                            <p class="item-description">1-week access to personalized coaching and feedback</p>
+                            <div class="item-price">200 CHC</div>
+                            <button class="buy-button">BUY NOW</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="purchase-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Confirm Purchase</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="purchase-item-info">
+                        <div class="purchase-item-image">
+                            <img src="https://i.imgur.com/X4TDjOI.png" alt="Premium Challenge Pack">
+                        </div>
+                        <div class="purchase-item-details">
+                            <h4>Premium Challenge Pack</h4>
+                            <p>Exclusive high-reward challenges for 7 days</p>
+                        </div>
+                    </div>
+                    <div class="purchase-summary">
+                        <div class="summary-line">
+                            <span>Price:</span>
+                            <span class="item-price">25 CHC</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Your Balance:</span>
+                            <span class="user-balance">127 CHC</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Balance After Purchase:</span>
+                            <span class="balance-after">102 CHC</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="cancel-button">CANCEL</button>
+                    <button class="confirm-button">CONFIRM PURCHASE</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="ai-chat-button">
+                <span class="ai-icon">AI</span>
+                <span class="chat-text">Chat with AI Assistant</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="copyright">
+                © 2023 Challenger.AI - All rights reserved
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="pages.js"></script>
+</body>
+</html> 

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChallengerAI - Daily Challenges</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Add favicon -->
+    <link rel="icon" type="image/png" href="https://i.imgur.com/KcK9XRo.png">
+    <!-- Add structured data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Challenger.AI",
+      "description": "Daily personalized challenges to improve your life",
+      "url": "https://challenger.ai",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web"
+    }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <!-- Link logo to home route -->
+                <a href="#">
+                    <span class="logo-text">CHALLENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <!-- Main navigation links -->
+                    <li class="main-nav-item"><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li class="main-nav-item"><a href="#challenges" class="nav-link" data-page="challenges">Challenges</a></li>
+                    <li class="main-nav-item"><a href="#community" class="nav-link" data-page="community">Community</a></li>
+                    <li class="main-nav-item"><a href="#leaderboard" class="nav-link" data-page="leaderboard">Leaderboard</a></li>
+                    <li class="main-nav-item"><a href="#marketplace" class="nav-link" data-page="marketplace">Marketplace</a></li>
+                    
+                    <!-- More dropdown for additional pages -->
+                    <li class="more-menu-container">
+                        <button class="more-menu-trigger">More</button>
+                        <ul class="more-menu">
+                            <li><a href="#profile" class="nav-link" data-page="profile">Profile</a></li>
+                            <li><a href="#settings" class="nav-link" data-page="settings">Settings</a></li>
+                            <li><a href="#onboarding" class="nav-link" data-page="onboarding">Onboarding</a></li>
+                            <li><a href="#group-challenges" class="nav-link" data-page="group-challenges">Group Challenges</a></li>
+                            <li><a href="#ai-personalization" class="nav-link" data-page="ai-personalization">AI Personalization</a></li>
+                            <li><a href="#verification-hub" class="nav-link" data-page="verification-hub">Verification Hub</a></li>
+                            <li><a href="#ai-chat" class="nav-link" data-page="ai-chat">AI Chat</a></li>
+                            <li><a href="#components-demo" class="nav-link">UI Components</a></li>
+                            <li><a href="#privacy" class="nav-link" data-page="privacy">Privacy Policy</a></li>
+                            <li><a href="#terms" class="nav-link" data-page="terms">Terms of Service</a></li>
+                            <li><a href="#support" class="nav-link" data-page="support">Support</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <!-- Mobile menu trigger (only visible on small screens) -->
+                <button class="mobile-menu-trigger">≡</button>
+            </nav>
+            <div class="user-section">
+                <div class="chc-balance">
+                    <span class="currency-icon">CHC</span>
+                    <span class="balance-amount">0</span>
+                </div>
+                <div class="user-avatar" id="profile-dropdown-trigger">
+                     <!-- Default/Placeholder Avatar -->
+                    <img src="https://i.pravatar.cc/150?img=1" alt="User Avatar">
+                    <div class="profile-dropdown">
+                         <!-- Use hashes for dropdown links -->
+                        <a href="#profile">Profile</a>
+                        <a href="#settings">Settings</a>
+                        <a href="#" id="logout-button">Logout</a>
+                    </div>
+                </div>
+                <!-- Show login button when not logged in -->
+                <a href="#login" class="login-button" id="login-button">Login</a>
+            </div>
+        </header>
+
+        <!-- Main content area where pages will be loaded -->
+        <main id="page-content">
+            <div class="loading-placeholder">Loading your challenge...</div>
+        </main>
+
+        <footer>
+            <!-- AI chat button -->
+            <div class="ai-chat-button">
+                <span class="ai-icon">AI</span>
+                <span class="chat-text">Chat with AI Assistant</span>
+            </div>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#support">Support</a>
+            </div>
+            <div class="copyright">
+                © 2023 Challenger.AI - All rights reserved
+            </div>
+        </footer>
+    </div>
+
+    <!-- App version info for troubleshooting -->
+    <div id="app-version" style="display:none;">v1.0.0</div>
+    
+    <!-- Initial loading spinner -->
+    <div class="initial-loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">CHALLENGER<span class="highlight">.AI</span></div>
+    </div>
+
+    <!-- Main application script -->
+    <script type="module" src="app.js"></script>
+    
+    <!-- Remove the initial loader once app is ready -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide the initial loader after a short delay
+            setTimeout(() => {
+                const initialLoader = document.querySelector('.initial-loader');
+                if (initialLoader) {
+                    initialLoader.style.opacity = '0';
+                    setTimeout(() => {
+                        initialLoader.style.display = 'none';
+                    }, 500);
+                }
+            }, 800);
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - ChalengerAI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* AI Chat specific styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 70px);
+            position: relative;
+        }
+        
+        .chat-header {
+            background: rgba(20, 20, 30, 0.8);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .chat-header .ai-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #0ff, #0f3);
+            color: #111;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        .chat-header .ai-info {
+            flex: 1;
+        }
+        
+        .chat-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        
+        .chat-header p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .chat-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(15, 15, 25, 0.8);
+        }
+        
+        .message {
+            max-width: 75%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-family: 'Chakra Petch', sans-serif;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            word-break: break-word;
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            background: rgba(0, 255, 255, 0.2);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #fff;
+            margin-left: 50px;
+            border-bottom-right-radius: 0;
+        }
+        
+        .message.ai {
+            align-self: flex-start;
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            color: #fff;
+            margin-right: 50px;
+            border-bottom-left-radius: 0;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            position: absolute;
+            bottom: -20px;
+            white-space: nowrap;
+        }
+        
+        .message.user .message-time {
+            right: 5px;
+        }
+        
+        .message.ai .message-time {
+            left: 5px;
+        }
+        
+        .message-content {
+            line-height: 1.4;
+        }
+        
+        .message.ai .ai-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #0ff, #0f3);
+            color: #111;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 0.7rem;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        .message.user .user-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #444;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            overflow: hidden;
+        }
+        
+        .message.user .user-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .chat-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 0 20px;
+        }
+        
+        .suggestion-chip {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .suggestion-chip:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .chat-input-container {
+            padding: 15px;
+            background: rgba(20, 20, 30, 0.8);
+            border-top: 1px solid rgba(0, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            background: rgba(10, 10, 20, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 12px 15px;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: #0ff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        .send-button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #0f3, #0ff);
+            color: #111;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        .send-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        
+        .send-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #111;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px;
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem;
+            align-self: flex-start;
+            margin-right: 50px;
+            display: none;
+        }
+        
+        .typing-indicator.active {
+            display: flex;
+        }
+        
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #0ff;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: typing-animation 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing-animation {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+            30% {
+                transform: translateY(-5px);
+                opacity: 1;
+            }
+        }
+        
+        .welcome-banner {
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px;
+            text-align: center;
+        }
+        
+        .welcome-banner h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #0ff;
+            margin-top: 0;
+        }
+        
+        .welcome-banner p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+        
+        .ai-capabilities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .capability-item {
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .capability-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #0ff;
+        }
+        
+        .capability-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .capability-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .message {
+                max-width: 85%;
+            }
+            
+            .chat-suggestions {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 10px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            
+            .chat-suggestions::-webkit-scrollbar {
+                display: none;
+            }
+            
+            .welcome-banner {
+                margin: 10px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">CHALENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenges.html">Challenges</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div class="chc-balance">
+                    <span class="currency-icon">CHC</span>
+                    <span class="balance-amount">127</span>
+                </div>
+                <div class="user-avatar" id="profile-dropdown-trigger">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                    <div class="profile-dropdown">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" id="logout-button">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="ai-icon">AI</div>
+                <div class="ai-info">
+                    <h1>Chalenger AI Assistant</h1>
+                    <p>Powered by Deepseek R1</p>
+                </div>
+            </div>
+            
+            <div class="chat-body" id="chat-body">
+                <div class="welcome-banner">
+                    <h2>Welcome to Chalenger AI</h2>
+                    <p>I'm your personal AI assistant, here to help you with your challenges, provide motivation, and answer your questions.</p>
+                    
+                    <div class="ai-capabilities">
+                        <div class="capability-item">
+                            <div class="capability-icon">💪</div>
+                            <div class="capability-title">Challenge Suggestions</div>
+                            <div class="capability-desc">I can suggest personalized challenges based on your interests and goals</div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">📈</div>
+                            <div class="capability-title">Progress Insights</div>
+                            <div class="capability-desc">Get insights on your progress and performance</div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">🏆</div>
+                            <div class="capability-title">Motivation</div>
+                            <div class="capability-desc">Receive personalized motivation to keep you going</div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">❓</div>
+                            <div class="capability-title">Q&A Support</div>
+                            <div class="capability-desc">Ask me anything about challenges, CHC, or app features</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="message ai">
+                    <div class="ai-icon">AI</div>
+                    <div class="message-content">
+                        Hi ShadowRunner! How can I help you today?
+                    </div>
+                    <div class="message-time">Today, 10:23 AM</div>
+                </div>
+                
+                <div class="typing-indicator" id="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+            
+            <div class="chat-suggestions">
+                <div class="suggestion-chip">Suggest a challenge for me</div>
+                <div class="suggestion-chip">How do I earn more CHC?</div>
+                <div class="suggestion-chip">Give me workout tips</div>
+                <div class="suggestion-chip">How does the marketplace work?</div>
+                <div class="suggestion-chip">What are premium challenges?</div>
+            </div>
+            
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type your message...">
+                <button class="send-button" id="send-button">
+                    <div class="send-icon"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { getCurrentUser, getProfile } from './supabase.js';
+        import { processChatMessage, getChatHistory } from './ai-service.js';
+        
+        document.addEventListener('DOMContentLoaded', async function() {
+            const chatBody = document.getElementById('chat-body');
+            const chatInput = document.getElementById('chat-input');
+            const sendButton = document.getElementById('send-button');
+            const typingIndicator = document.getElementById('typing-indicator');
+            const suggestionChips = document.querySelectorAll('.suggestion-chip');
+            
+            let userId = null;
+            let chatHistory = [];
+            let isProcessing = false;
+            
+            // Check if user is logged in and load chat history
+            await initializeUser();
+            
+            // Function to initialize the user and load chat history
+            async function initializeUser() {
+                try {
+                    const { data: currentUser, error } = await getCurrentUser();
+                    
+                    if (currentUser && !error) {
+                        userId = currentUser.id;
+                        
+                        // Update user profile
+                        await updateUserProfile(currentUser.id);
+                        
+                        // Clear welcome banner
+                        document.querySelector('.welcome-banner').style.display = 'none';
+                        
+                        // Load chat history
+                        await loadChatHistory();
+                    } else {
+                        // Add guest welcome message
+                        addMessage("Welcome, Guest! Please sign in to get personalized assistance. For now, I can still help with basic questions about Chalenger.AI.", false);
+                    }
+                } catch (error) {
+                    console.error('Error initializing user:', error);
+                    addMessage("Welcome! I'm having trouble connecting to the server, but I'm still here to help with basic questions.", false);
+                }
+            }
+            
+            // Function to update user profile display
+            async function updateUserProfile(userId) {
+                try {
+                    const { data: profile, error } = await getProfile(userId);
+                    
+                    if (profile && !error) {
+                        // Update CHC balance
+                        document.querySelector('.balance-amount').textContent = profile.token_balance || '0';
+                        
+                        // Update user avatar
+                        const avatarImg = document.querySelector('.user-avatar img');
+                        if (profile.avatar_url) {
+                            avatarImg.src = profile.avatar_url;
+                        }
+                        
+                        // Update user icon in messages
+                        document.querySelectorAll('.user-icon img').forEach(img => {
+                            if (profile.avatar_url) {
+                                img.src = profile.avatar_url;
+                            }
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error updating user profile:', error);
+                }
+            }
+            
+            // Function to load chat history
+            async function loadChatHistory() {
+                if (!userId) return;
+                
+                try {
+                    // Clear existing messages (except welcome banner)
+                    const existingMessages = document.querySelectorAll('.message');
+                    existingMessages.forEach(msg => msg.remove());
+                    
+                    // Get chat history
+                    chatHistory = await getChatHistory(userId, 20);
+                    
+                    if (chatHistory.length === 0) {
+                        // Add welcome message if no history
+                        addMessage(`Hello! I'm your personal AI assistant for Challenger.AI. I can help you with your challenges, provide motivation, or answer questions about the app. How can I assist you today?`, false);
+                    } else {
+                        // Add messages from history
+                        chatHistory.forEach(msg => {
+                            addMessage(msg.message, msg.is_user_message);
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error loading chat history:', error);
+                    addMessage("I had trouble loading your chat history, but we can start a new conversation now.", false);
+                }
+            }
+            
+            // Function to add a message to the chat
+            function addMessage(content, isUser = false) {
+                // Create message element
+                const messageDiv = document.createElement('div');
+                messageDiv.className = isUser ? 'message user' : 'message ai';
+                
+                // Add icon
+                if (isUser) {
+                    const userIcon = document.createElement('div');
+                    userIcon.className = 'user-icon';
+                    const userImg = document.createElement('img');
+                    userImg.src = document.querySelector('.user-avatar img').src;
+                    userIcon.appendChild(userImg);
+                    messageDiv.appendChild(userIcon);
+                } else {
+                    const aiIcon = document.createElement('div');
+                    aiIcon.className = 'ai-icon';
+                    aiIcon.textContent = 'AI';
+                    messageDiv.appendChild(aiIcon);
+                }
+                
+                // Add content
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                
+                // Process content for links and line breaks
+                const processedContent = processMessageContent(content);
+                contentDiv.innerHTML = processedContent;
+                
+                messageDiv.appendChild(contentDiv);
+                
+                // Add timestamp
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'message-time';
+                const now = new Date();
+                timeDiv.textContent = `Today, ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')} ${now.getHours() >= 12 ? 'PM' : 'AM'}`;
+                messageDiv.appendChild(timeDiv);
+                
+                // Add to chat body
+                chatBody.appendChild(messageDiv);
+                
+                // Scroll to bottom
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+            
+            // Function to process message content
+            function processMessageContent(text) {
+                // Convert URLs to links
+                const urlRegex = /(https?:\/\/[^\s]+)/g;
+                let processedText = text.replace(urlRegex, url => `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+                
+                // Convert line breaks to <br>
+                processedText = processedText.replace(/\n/g, '<br>');
+                
+                return processedText;
+            }
+            
+            // Function to handle sending a message
+            async function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message === '' || isProcessing) return;
+                
+                // Add user message
+                addMessage(message, true);
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Show typing indicator
+                typingIndicator.classList.add('active');
+                chatBody.scrollTop = chatBody.scrollHeight;
+                
+                // Process the message
+                isProcessing = true;
+                
+                try {
+                    // If not logged in, use a simulated response
+                    if (!userId) {
+                        await simulateResponse(message);
+                        return;
+                    }
+                    
+                    // Process message with AI service
+                    const response = await processChatMessage(userId, message, chatHistory);
+                    
+                    // Hide typing indicator
+                    typingIndicator.classList.remove('active');
+                    
+                    // Add AI response
+                    addMessage(response, false);
+                    
+                    // Update chat history
+                    chatHistory.push({ message, is_user_message: true, timestamp: new Date().toISOString() });
+                    chatHistory.push({ message: response, is_user_message: false, timestamp: new Date().toISOString() });
+                } catch (error) {
+                    console.error('Error processing message:', error);
+                    typingIndicator.classList.remove('active');
+                    addMessage("I'm having trouble connecting right now. Please try again later.", false);
+                } finally {
+                    isProcessing = false;
+                }
+            }
+            
+            // Function to simulate a response for guest users
+            async function simulateResponse(message) {
+                // Simulate thinking time
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Generate response based on user message
+                const lowerMessage = message.toLowerCase();
+                let response;
+                
+                if (lowerMessage.includes('challenge') && (lowerMessage.includes('suggest') || lowerMessage.includes('recommend'))) {
+                    response = "I'd love to suggest personalized challenges for you, but I'll need you to sign in first so I can understand your preferences and goals. Would you like to create an account or sign in?";
+                } else if (lowerMessage.includes('chc') || lowerMessage.includes('coin') || lowerMessage.includes('token')) {
+                    response = "CHC tokens are Challenger.AI's reward currency. You earn them by completing challenges, maintaining streaks, and participating in community events. Sign in to start earning tokens!";
+                } else if (lowerMessage.includes('workout') || lowerMessage.includes('exercise')) {
+                    response = "I can provide personalized workout suggestions based on your fitness level and goals once you're signed in. Would you like to create an account to get started?";
+                } else if (lowerMessage.includes('marketplace')) {
+                    response = "The marketplace is where you can spend your earned CHC tokens on challenge packs, boosters, and cosmetic items. Create an account to start earning and spending tokens!";
+                } else if (lowerMessage.includes('premium')) {
+                    response = "Premium challenges offer enhanced rewards and unique experiences. They're available to subscribers or can be purchased individually with CHC. Sign in to see what premium challenges are available!";
+                } else if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                    response = "Hello there! I'm your AI assistant for Challenger.AI. To get personalized assistance with challenges and track your progress, please sign in or create an account. How else can I help you today?";
+                } else if (lowerMessage.includes('sign') || lowerMessage.includes('login') || lowerMessage.includes('account')) {
+                    response = "Great! You can sign in or create an account by clicking the 'Get Started' button on the home page or by going directly to the login page. Would you like me to redirect you there now?";
+                } else {
+                    response = "Thanks for your message! To get the most out of Challenger.AI, including personalized challenges and progress tracking, please sign in or create an account. Would you like to know more about how Challenger.AI works?";
+                }
+                
+                // Hide typing indicator
+                typingIndicator.classList.remove('active');
+                
+                // Add AI response
+                addMessage(response, false);
+            }
+            
+            // Send message on button click
+            sendButton.addEventListener('click', sendMessage);
+            
+            // Send message on Enter key
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Handle suggestion chips
+            suggestionChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    chatInput.value = this.textContent;
+                    sendMessage();
+                });
+            });
+            
+            // User avatar dropdown
+            const profileDropdownTrigger = document.getElementById('profile-dropdown-trigger');
+            if (profileDropdownTrigger) {
+                profileDropdownTrigger.addEventListener('click', function() {
+                    const dropdown = document.querySelector('.profile-dropdown');
+                    dropdown.classList.toggle('active');
+                });
+                
+                // Close dropdown when clicking elsewhere
+                document.addEventListener('click', function(e) {
+                    const dropdown = document.querySelector('.profile-dropdown');
+                    if (!profileDropdownTrigger.contains(e.target) && dropdown.classList.contains('active')) {
+                        dropdown.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Logout button
+            const logoutButton = document.getElementById('logout-button');
+            if (logoutButton) {
+                logoutButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Clear user data
+                    localStorage.removeItem('user');
+                    // Redirect to login page
+                    window.location.href = 'login.html';
+                });
+            }
+
+            // Replace 'background-image: url...' with a text character
+            document.querySelector('.send-icon').innerHTML = '→';
+        });
+    </script>
+</body>
+</html> 

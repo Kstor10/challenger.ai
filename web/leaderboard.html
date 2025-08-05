@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - ChalengerAI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">CHALENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenges.html">Challenges</a></li>
+                    <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div class="chc-balance">
+                    <span class="currency-icon">CHC</span>
+                    <span class="balance-amount">127</span>
+                </div>
+                <div class="user-avatar" id="profile-dropdown-trigger">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                    <div class="profile-dropdown">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" id="logout-button">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="page-header">
+                <h1>COMMUNITY <span class="highlight">LEADERBOARD</span></h1>
+                <div class="filter-controls">
+                    <select id="leaderboard-timeframe">
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="all-time">All Time</option>
+                    </select>
+                    <select id="leaderboard-category">
+                        <option value="overall">Overall</option>
+                        <option value="physical">Physical</option>
+                        <option value="mental">Mental</option>
+                        <option value="growth">Personal Growth</option>
+                    </select>
+                </div>
+            </div>
+
+            <section class="your-rank">
+                <div class="section-header">
+                    <h2>YOUR <span class="highlight">RANK</span></h2>
+                </div>
+                <div class="rank-card">
+                    <div class="rank-position">#1,243</div>
+                    <div class="rank-details">
+                        <div class="rank-stats">
+                            <div class="rank-stat">
+                                <label>Points</label>
+                                <div class="stat-value">3,560</div>
+                            </div>
+                            <div class="rank-stat">
+                                <label>Challenges</label>
+                                <div class="stat-value">24</div>
+                            </div>
+                            <div class="rank-stat">
+                                <label>Current Streak</label>
+                                <div class="stat-value">7 days</div>
+                            </div>
+                        </div>
+                        <div class="rank-percentile">
+                            <div class="percentile-label">TOP</div>
+                            <div class="percentile-value">15%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="top-leaders">
+                <div class="section-header">
+                    <h2>TOP <span class="highlight">CHALLENGERS</span></h2>
+                </div>
+                <div class="top-three">
+                    <div class="leader-card second">
+                        <div class="leader-rank">2</div>
+                        <div class="leader-avatar">
+                            <img src="https://i.pravatar.cc/150?img=68" alt="Second Place">
+                        </div>
+                        <div class="leader-name">NeonRider</div>
+                        <div class="leader-score">14,340 pts</div>
+                        <div class="leader-details">
+                            <div class="leader-stat">
+                                <label>Streak</label>
+                                <span>32 days</span>
+                            </div>
+                            <div class="leader-stat">
+                                <label>Challenges</label>
+                                <span>145</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leader-card first">
+                        <div class="crown-icon">👑</div>
+                        <div class="leader-rank">1</div>
+                        <div class="leader-avatar">
+                            <img src="https://i.pravatar.cc/150?img=33" alt="First Place">
+                        </div>
+                        <div class="leader-name">CyberMaster</div>
+                        <div class="leader-score">15,890 pts</div>
+                        <div class="leader-details">
+                            <div class="leader-stat">
+                                <label>Streak</label>
+                                <span>45 days</span>
+                            </div>
+                            <div class="leader-stat">
+                                <label>Challenges</label>
+                                <span>172</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leader-card third">
+                        <div class="leader-rank">3</div>
+                        <div class="leader-avatar">
+                            <img src="https://i.pravatar.cc/150?img=47" alt="Third Place">
+                        </div>
+                        <div class="leader-name">QuantumLeap</div>
+                        <div class="leader-score">13,750 pts</div>
+                        <div class="leader-details">
+                            <div class="leader-stat">
+                                <label>Streak</label>
+                                <span>27 days</span>
+                            </div>
+                            <div class="leader-stat">
+                                <label>Challenges</label>
+                                <span>128</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="leaderboard-table">
+                <div class="table">
+                    <div class="table-header">
+                        <div class="col rank">Rank</div>
+                        <div class="col user">User</div>
+                        <div class="col score">Score</div>
+                        <div class="col streak">Streak</div>
+                        <div class="col challenges">Challenges</div>
+                    </div>
+                    <div class="table-body">
+                        <div class="table-row">
+                            <div class="col rank">4</div>
+                            <div class="col user">
+                                <img src="https://i.pravatar.cc/150?img=52" alt="Avatar" class="user-avatar-small">
+                                <span>SynthWave</span>
+                            </div>
+                            <div class="col score">12,470</div>
+                            <div class="col streak">21 days</div>
+                            <div class="col challenges">118</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col rank">5</div>
+                            <div class="col user">
+                                <img src="https://i.pravatar.cc/150?img=55" alt="Avatar" class="user-avatar-small">
+                                <span>NightRunner</span>
+                            </div>
+                            <div class="col score">11,980</div>
+                            <div class="col streak">18 days</div>
+                            <div class="col challenges">105</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col rank">6</div>
+                            <div class="col user">
+                                <img src="https://i.pravatar.cc/150?img=59" alt="Avatar" class="user-avatar-small">
+                                <span>PixelPulse</span>
+                            </div>
+                            <div class="col score">10,530</div>
+                            <div class="col streak">15 days</div>
+                            <div class="col challenges">97</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col rank">7</div>
+                            <div class="col user">
+                                <img src="https://i.pravatar.cc/150?img=61" alt="Avatar" class="user-avatar-small">
+                                <span>GlitchMind</span>
+                            </div>
+                            <div class="col score">9,870</div>
+                            <div class="col streak">12 days</div>
+                            <div class="col challenges">89</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col rank">8</div>
+                            <div class="col user">
+                                <img src="https://i.pravatar.cc/150?img=63" alt="Avatar" class="user-avatar-small">
+                                <span>CyberPunk2077</span>
+                            </div>
+                            <div class="col score">9,450</div>
+                            <div class="col streak">10 days</div>
+                            <div class="col challenges">85</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col rank">9</div>
+                            <div class="col user">
+                                <img src="https://i.pravatar.cc/150?img=65" alt="Avatar" class="user-avatar-small">
+                                <span>NeoCortex</span>
+                            </div>
+                            <div class="col score">8,990</div>
+                            <div class="col streak">9 days</div>
+                            <div class="col challenges">80</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col rank">10</div>
+                            <div class="col user">
+                                <img src="https://i.pravatar.cc/150?img=67" alt="Avatar" class="user-avatar-small">
+                                <span>ElectroNova</span>
+                            </div>
+                            <div class="col score">8,560</div>
+                            <div class="col streak">8 days</div>
+                            <div class="col challenges">77</div>
+                        </div>
+                        <div class="table-row highlighted">
+                            <div class="col rank">1,243</div>
+                            <div class="col user">
+                                <img src="https://i.pravatar.cc/150?img=12" alt="Your Avatar" class="user-avatar-small">
+                                <span>You</span>
+                            </div>
+                            <div class="col score">3,560</div>
+                            <div class="col streak">7 days</div>
+                            <div class="col challenges">24</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pagination">
+                    <button class="pagination-button disabled">Previous</button>
+                    <span class="pagination-info">Page 1 of 125</span>
+                    <button class="pagination-button">Next</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="ai-chat-button">
+                <span class="ai-icon">AI</span>
+                <span class="chat-text">Chat with AI Assistant</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="copyright">
+                © 2023 Chalenger.AI - All rights reserved
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="pages.js"></script>
+</body>
+</html> 

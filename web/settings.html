@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - ChallengerAI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">CHALLENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenges.html">Challenges</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div class="chc-balance">
+                    <span class="currency-icon">CHC</span>
+                    <span class="balance-amount">127</span>
+                </div>
+                <div class="user-avatar" id="profile-dropdown-trigger">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                    <div class="profile-dropdown">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html" class="active-menu-item">Settings</a>
+                        <a href="#" id="logout-button">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="page-header">
+                <h1>ACCOUNT <span class="highlight">SETTINGS</span></h1>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-sidebar">
+                    <div class="sidebar-menu">
+                        <a href="#profile-settings" class="sidebar-item active">Profile Settings</a>
+                        <a href="#challenge-preferences" class="sidebar-item">Challenge Preferences</a>
+                        <a href="#notification-settings" class="sidebar-item">Notifications</a>
+                        <a href="#privacy-settings" class="sidebar-item">Privacy & Security</a>
+                        <a href="#wallet-settings" class="sidebar-item">Wallet & Payments</a>
+                        <a href="#premium-subscription" class="sidebar-item">Premium Subscription</a>
+                    </div>
+                </div>
+
+                <div class="settings-content">
+                    <section id="profile-settings" class="settings-section active">
+                        <div class="settings-header">
+                            <h2>Profile Settings</h2>
+                        </div>
+                        <div class="settings-form">
+                            <div class="form-field">
+                                <label for="display-name">Display Name</label>
+                                <input type="text" id="display-name" value="ShadowRunner" class="cyberpunk-input">
+                                <div class="field-info">This name will be visible to other users</div>
+                            </div>
+                            <div class="form-field">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" value="user@example.com" class="cyberpunk-input">
+                            </div>
+                            <div class="form-field">
+                                <label for="bio">Bio</label>
+                                <textarea id="bio" class="cyberpunk-input" rows="3">Pushing myself to the limits every day. Fitness enthusiast and coding ninja.</textarea>
+                                <div class="field-info">Maximum 150 characters</div>
+                            </div>
+                            <div class="form-field">
+                                <label>Profile Picture</label>
+                                <div class="profile-image-editor">
+                                    <img src="https://i.pravatar.cc/150?img=12" alt="Profile Picture">
+                                    <button class="action-button">CHANGE PICTURE</button>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button class="save-button">SAVE CHANGES</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="challenge-preferences" class="settings-section">
+                        <div class="settings-header">
+                            <h2>Challenge Preferences</h2>
+                        </div>
+                        <div class="settings-form">
+                            <div class="form-field">
+                                <label>Challenge Types</label>
+                                <div class="preferences-grid">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" checked> 
+                                        <span class="checkbox-label">Physical Challenges</span>
+                                    </label>
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" checked> 
+                                        <span class="checkbox-label">Mental Challenges</span>
+                                    </label>
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" checked> 
+                                        <span class="checkbox-label">Growth Challenges</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label for="difficulty">Challenge Difficulty</label>
+                                <select id="difficulty" class="cyberpunk-select">
+                                    <option value="easy">Easy</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="hard">Hard</option>
+                                    <option value="extreme">Extreme</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="frequency">Challenge Frequency</label>
+                                <select id="frequency" class="cyberpunk-select">
+                                    <option value="daily" selected>Daily</option>
+                                    <option value="weekdays">Weekdays Only</option>
+                                    <option value="custom">Custom Schedule</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Fitness Level</label>
+                                <div class="range-slider">
+                                    <input type="range" min="1" max="5" value="3" class="slider" id="fitness-level">
+                                    <div class="range-labels">
+                                        <span>Beginner</span>
+                                        <span>Intermediate</span>
+                                        <span>Advanced</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label>Focus Areas</label>
+                                <div class="tag-selector">
+                                    <div class="selected-tag">Fitness<span class="remove-tag">×</span></div>
+                                    <div class="selected-tag">Productivity<span class="remove-tag">×</span></div>
+                                    <div class="selected-tag">Learning<span class="remove-tag">×</span></div>
+                                    <input type="text" class="tag-input" placeholder="Add focus area...">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button class="save-button">SAVE PREFERENCES</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="notification-settings" class="settings-section">
+                        <div class="settings-header">
+                            <h2>Notification Settings</h2>
+                        </div>
+                        <div class="settings-form">
+                            <div class="form-field">
+                                <label>Email Notifications</label>
+                                <div class="toggle-switches">
+                                    <div class="toggle-item">
+                                        <span>New challenges</span>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <span>Challenge reminders</span>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <span>Achievements unlocked</span>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <span>Special offers</span>
+                                        <label class="switch">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label>Push Notifications</label>
+                                <div class="toggle-switches">
+                                    <div class="toggle-item">
+                                        <span>Daily challenge alerts</span>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <span>Challenge completion reminder</span>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <span>Friend activity</span>
+                                        <label class="switch">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label for="reminder-time">Daily Reminder Time</label>
+                                <input type="time" id="reminder-time" value="08:00" class="cyberpunk-input">
+                            </div>
+                            <div class="form-actions">
+                                <button class="save-button">SAVE NOTIFICATIONS</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="privacy-settings" class="settings-section">
+                        <div class="settings-header">
+                            <h2>Privacy & Security</h2>
+                        </div>
+                        <div class="settings-form">
+                            <div class="form-field">
+                                <label>Profile Privacy</label>
+                                <div class="radio-options">
+                                    <label class="radio-container">
+                                        <input type="radio" name="privacy" checked>
+                                        <span class="radio-label">Public - Anyone can view your profile</span>
+                                    </label>
+                                    <label class="radio-container">
+                                        <input type="radio" name="privacy">
+                                        <span class="radio-label">Friends Only - Only friends can view your profile</span>
+                                    </label>
+                                    <label class="radio-container">
+                                        <input type="radio" name="privacy">
+                                        <span class="radio-label">Private - Only you can view your profile</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label>Activity Visibility</label>
+                                <div class="toggle-switches">
+                                    <div class="toggle-item">
+                                        <span>Show my challenges on leaderboard</span>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <span>Show my achievements publicly</span>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <span>Allow activity sharing on social media</span>
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-divider"></div>
+                            <div class="form-field">
+                                <label for="current-password">Current Password</label>
+                                <input type="password" id="current-password" class="cyberpunk-input" placeholder="Enter current password">
+                            </div>
+                            <div class="form-field">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" class="cyberpunk-input" placeholder="Enter new password">
+                            </div>
+                            <div class="form-field">
+                                <label for="confirm-password">Confirm New Password</label>
+                                <input type="password" id="confirm-password" class="cyberpunk-input" placeholder="Confirm new password">
+                            </div>
+                            <div class="form-actions">
+                                <button class="save-button">UPDATE SECURITY SETTINGS</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="wallet-settings" class="settings-section">
+                        <div class="settings-header">
+                            <h2>Wallet & Payments</h2>
+                        </div>
+                        <div class="wallet-overview">
+                            <div class="wallet-balance">
+                                <h3>ChallengeCoin Balance</h3>
+                                <div class="balance-display">
+                                    <span class="token-icon">CHC</span>
+                                    <span class="balance-value">127</span>
+                                </div>
+                                <button class="action-button buy-chc">BUY CHC</button>
+                            </div>
+                            <div class="wallet-actions">
+                                <button class="action-button withdraw-btn">WITHDRAW TO SOLANA</button>
+                                <button class="action-button history-btn">TRANSACTION HISTORY</button>
+                            </div>
+                        </div>
+                        <div class="form-divider"></div>
+                        <div class="settings-form">
+                            <div class="form-field">
+                                <label>Connect Wallet</label>
+                                <div class="wallet-connection">
+                                    <div class="wallet-options">
+                                        <div class="wallet-option">
+                                            <img src="https://i.imgur.com/JWD4p1f.png" alt="Phantom">
+                                            <span>Phantom</span>
+                                            <button class="connect-button">CONNECT</button>
+                                        </div>
+                                        <div class="wallet-option">
+                                            <img src="https://i.imgur.com/N2MQxJb.png" alt="Solflare">
+                                            <span>Solflare</span>
+                                            <button class="connect-button">CONNECT</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-divider"></div>
+                            <div class="form-field">
+                                <label>Payment Methods</label>
+                                <div class="payment-methods">
+                                    <div class="payment-method">
+                                        <div class="payment-icon credit-card"></div>
+                                        <div class="payment-details">
+                                            <span class="payment-name">Credit Card</span>
+                                            <span class="payment-info">**** **** **** 4325</span>
+                                        </div>
+                                        <button class="remove-button">REMOVE</button>
+                                    </div>
+                                    <button class="add-payment-button">+ ADD PAYMENT METHOD</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="premium-subscription" class="settings-section">
+                        <div class="settings-header">
+                            <h2>Premium Subscription</h2>
+                        </div>
+                        <div class="subscription-status">
+                            <div class="status-badge free">FREE PLAN</div>
+                            <div class="status-message">You are currently on the Free plan. Upgrade to Premium for exclusive features!</div>
+                        </div>
+                        <div class="subscription-plans">
+                            <div class="plan-card">
+                                <div class="plan-header">
+                                    <h3>Basic Plan</h3>
+                                    <div class="plan-price">Free</div>
+                                </div>
+                                <div class="plan-features">
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>Daily challenges</span>
+                                    </div>
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>Basic leaderboard access</span>
+                                    </div>
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>Standard CHC rewards</span>
+                                    </div>
+                                </div>
+                                <div class="plan-action">
+                                    <button class="plan-button current">CURRENT PLAN</button>
+                                </div>
+                            </div>
+                            <div class="plan-card recommended">
+                                <div class="plan-badge">RECOMMENDED</div>
+                                <div class="plan-header">
+                                    <h3>Premium Plan</h3>
+                                    <div class="plan-price">$5/month</div>
+                                </div>
+                                <div class="plan-features">
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>All Basic features</span>
+                                    </div>
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>Premium challenge packs</span>
+                                    </div>
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>1.5x CHC rewards</span>
+                                    </div>
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>Ad-free experience</span>
+                                    </div>
+                                </div>
+                                <div class="plan-action">
+                                    <button class="plan-button upgrade">UPGRADE</button>
+                                </div>
+                            </div>
+                            <div class="plan-card">
+                                <div class="plan-header">
+                                    <h3>Elite Plan</h3>
+                                    <div class="plan-price">$10/month</div>
+                                </div>
+                                <div class="plan-features">
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>All Premium features</span>
+                                    </div>
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>AI-personalized challenges</span>
+                                    </div>
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>2x CHC rewards</span>
+                                    </div>
+                                    <div class="plan-feature">
+                                        <span class="feature-icon">✓</span>
+                                        <span>Exclusive cosmetics</span>
+                                    </div>
+                                </div>
+                                <div class="plan-action">
+                                    <button class="plan-button upgrade">UPGRADE</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="ai-chat-button">
+                <span class="ai-icon">AI</span>
+                <span class="chat-text">Chat with AI Assistant</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="copyright">
+                © 2023 Challenger.AI - All rights reserved
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="pages.js"></script>
+</body>
+</html> 

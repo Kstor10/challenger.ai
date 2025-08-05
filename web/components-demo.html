@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Components - Challenger.ai</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .component-section {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 2rem;
+        }
+        
+        .component-title {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .component-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .component-row > * {
+            margin-right: 1rem;
+        }
+        
+        .code-sample {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent-color);
+            font-family: monospace;
+            margin-bottom: 1rem;
+        }
+        
+        #component-playground {
+            background: rgba(0,0,0,0.2);
+            padding: 2rem;
+            margin-top: 2rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="hero">
+            <h1>Challenger.ai UI Components</h1>
+            <p>This page demonstrates the UI components available in the Challenger.ai application</p>
+        </section>
+        
+        <section class="component-section">
+            <h2 class="component-title">Buttons</h2>
+            
+            <h3>Standard Buttons</h3>
+            <div class="component-row">
+                <button class="primary-button">Primary Button</button>
+                <button class="secondary-button">Secondary Button</button>
+                <button class="danger-button">Danger Button</button>
+            </div>
+            
+            <h3>Custom Button Component</h3>
+            <div class="component-row" id="custom-buttons">
+                <!-- Buttons will be inserted here via JavaScript -->
+            </div>
+            
+            <h3>Loading States</h3>
+            <div class="component-row">
+                <button id="toggle-loading" class="primary-button">Toggle Loading State</button>
+                <button id="demo-loading" class="primary-button">
+                    <span class="button-text">Loading Demo</span>
+                    <span class="button-loader"></span>
+                </button>
+            </div>
+            
+            <div class="code-sample">
+                <pre>
+// HTML
+&lt;button class="primary-button"&gt;
+    &lt;span class="button-text"&gt;Submit&lt;/span&gt;
+    &lt;span class="button-loader"&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+// JavaScript
+function setButtonLoading(button, isLoading = true) {
+    const loader = button.querySelector('.button-loader');
+    const text = button.querySelector('.button-text');
+    
+    if (isLoading) {
+        button.disabled = true;
+        button.classList.add('loading');
+        if (loader) loader.style.display = 'inline-block';
+        if (text) text.style.opacity = '0.5';
+    } else {
+        button.disabled = false;
+        button.classList.remove('loading');
+        if (loader) loader.style.display = 'none';
+        if (text) text.style.opacity = '1';
+    }
+}
+                </pre>
+            </div>
+            
+            <h3>Web Component API</h3>
+            <div class="code-sample">
+                <pre>
+// HTML
+&lt;challenger-button type="primary" size="medium" text="Click Me"&gt;&lt;/challenger-button&gt;
+
+// JavaScript
+import { createButton } from './components/button.js';
+
+const button = createButton({
+    type: 'primary',
+    size: 'large',
+    text: 'Click Me',
+    onClick: () => console.log('Button clicked!')
+});
+
+document.body.appendChild(button);
+
+// Toggle loading state
+button.setAttribute('loading', 'true');
+// or
+setButtonLoading(button, true);
+                </pre>
+            </div>
+        </section>
+        
+        <section class="component-section">
+            <h2 class="component-title">Forms</h2>
+            
+            <form id="demo-form" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <div class="strength-meter">
+                        <div class="segment"></div>
+                        <div class="segment"></div>
+                        <div class="segment"></div>
+                        <div class="segment"></div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">
+                        <span class="button-text">Submit Form</span>
+                        <span class="button-loader"></span>
+                    </button>
+                </div>
+            </form>
+            
+            <h3>Form Status Messages</h3>
+            <div class="component-row">
+                <button id="show-success" class="primary-button">Show Success</button>
+                <button id="show-error" class="danger-button">Show Error</button>
+            </div>
+        </section>
+        
+        <section class="component-section">
+            <h2 class="component-title">Notifications</h2>
+            
+            <div class="component-row">
+                <button id="show-info" class="primary-button">Show Info</button>
+                <button id="show-success-notif" class="primary-button">Show Success</button>
+                <button id="show-error-notif" class="danger-button">Show Error</button>
+                <button id="show-warning" class="secondary-button">Show Warning</button>
+            </div>
+            
+            <div class="code-sample">
+                <pre>
+// JavaScript
+function showNotification(message, type = 'info', duration = 5000) {
+    // Create notification container if it doesn't exist
+    let notificationContainer = document.getElementById('notification-container');
+    
+    if (!notificationContainer) {
+        notificationContainer = document.createElement('div');
+        notificationContainer.id = 'notification-container';
+        document.body.appendChild(notificationContainer);
+    }
+    
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    
+    // Add notification content
+    notification.innerHTML = `
+        <div class="notification-icon">${getNotificationIcon(type)}</div>
+        <div class="notification-message">${message}</div>
+        <button class="notification-close">×</button>
+    `;
+    
+    // Add to container
+    notificationContainer.appendChild(notification);
+    
+    // Add animations
+    setTimeout(() => notification.classList.add('show'), 10);
+    
+    // Auto-remove after duration
+    const timeout = setTimeout(() => {
+        closeNotification(notification);
+    }, duration);
+}
+                </pre>
+            </div>
+        </section>
+        
+        <section id="component-playground">
+            <h2 class="component-title">Component Playground</h2>
+            <p>Use this area to test components in real-time</p>
+            <div id="playground-output"></div>
+        </section>
+    </main>
+    
+    <script type="module">
+        import { createButton, setButtonLoading } from './components/button.js';
+        
+        // Initialize demo buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add custom buttons
+            const buttonContainer = document.getElementById('custom-buttons');
+            
+            const types = ['primary', 'secondary', 'tertiary', 'danger'];
+            const sizes = ['small', 'medium', 'large'];
+            
+            types.forEach(type => {
+                sizes.forEach(size => {
+                    const button = createButton({
+                        type,
+                        size,
+                        text: `${type} ${size}`,
+                        onClick: () => {
+                            console.log(`${type} ${size} button clicked`);
+                        }
+                    });
+                    
+                    buttonContainer.appendChild(button);
+                });
+            });
+            
+            // Demo loading state
+            const toggleLoadingBtn = document.getElementById('toggle-loading');
+            const demoLoadingBtn = document.getElementById('demo-loading');
+            
+            let isLoading = false;
+            
+            toggleLoadingBtn.addEventListener('click', () => {
+                isLoading = !isLoading;
+                setButtonLoading(demoLoadingBtn, isLoading);
+            });
+            
+            // Form demo
+            const demoForm = document.getElementById('demo-form');
+            
+            demoForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitButton = demoForm.querySelector('button[type="submit"]');
+                
+                // Show loading state
+                setButtonLoading(submitButton, true);
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    setButtonLoading(submitButton, false);
+                    showFormStatus(demoForm, 'success', 'Form submitted successfully!');
+                }, 2000);
+            });
+            
+            // Password strength meter
+            const passwordInput = document.getElementById('password');
+            const strengthMeter = document.querySelector('.strength-meter');
+            const segments = strengthMeter.querySelectorAll('.segment');
+            
+            passwordInput.addEventListener('input', () => {
+                const password = passwordInput.value;
+                const strength = calculatePasswordStrength(password);
+                
+                updateStrengthMeter(segments, strength);
+            });
+            
+            // Form status demos
+            document.getElementById('show-success').addEventListener('click', () => {
+                showFormStatus(demoForm, 'success', 'Operation completed successfully!');
+            });
+            
+            document.getElementById('show-error').addEventListener('click', () => {
+                showFormStatus(demoForm, 'error', 'An error occurred. Please try again.');
+            });
+            
+            // Notification demo
+            document.getElementById('show-info').addEventListener('click', () => {
+                showNotification('This is a test notification!', 'info');
+            });
+            
+            document.getElementById('show-success-notif').addEventListener('click', () => {
+                showNotification('Operation completed successfully!', 'success');
+            });
+            
+            document.getElementById('show-error-notif').addEventListener('click', () => {
+                showNotification('An error occurred. Please try again.', 'error');
+            });
+            
+            document.getElementById('show-warning').addEventListener('click', () => {
+                showNotification('This is a warning notification.', 'warning');
+            });
+        });
+        
+        // Password strength calculator
+        function calculatePasswordStrength(password) {
+            if (!password) return 0;
+            
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength += 1;
+            if (password.length >= 12) strength += 1;
+            
+            // Character variety
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[a-z]/.test(password)) strength += 1; 
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            
+            return Math.min(4, strength);
+        }
+        
+        // Update strength meter
+        function updateStrengthMeter(segments, strength) {
+            segments.forEach((segment, index) => {
+                // Reset all classes
+                segment.className = 'segment';
+                
+                if (index < strength) {
+                    if (strength === 1) segment.classList.add('weak');
+                    else if (strength === 2) segment.classList.add('fair');
+                    else if (strength === 3) segment.classList.add('good');
+                    else if (strength === 4) segment.classList.add('strong');
+                }
+            });
+        }
+        
+        // Show form status
+        function showFormStatus(formContainer, type, message) {
+            const existingStatus = formContainer.querySelector('.form-status');
+            
+            // Remove existing status if present
+            if (existingStatus) {
+                existingStatus.remove();
+            }
+            
+            const statusElement = document.createElement('div');
+            statusElement.className = `form-status ${type}`;
+            statusElement.textContent = message;
+            
+            // Insert after the form
+            formContainer.appendChild(statusElement);
+            
+            // Auto-remove success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusElement.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html> 

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - ChallengerAI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">CHALLENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenges.html">Challenges</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div class="chc-balance">
+                    <span class="currency-icon">CHC</span>
+                    <span class="balance-amount">127</span>
+                </div>
+                <div class="user-avatar" id="profile-dropdown-trigger">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                    <div class="profile-dropdown">
+                        <a href="profile.html" class="active-menu-item">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" id="logout-button">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="profile-header">
+                <div class="profile-cover">
+                    <div class="edit-cover-button">
+                        <span>Edit Cover</span>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                        <div class="edit-avatar-button">
+                            <span>Edit</span>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <h1 class="profile-name">ShadowRunner</h1>
+                        <div class="profile-meta">
+                            <div class="profile-level">
+                                <span class="level-label">Level</span>
+                                <span class="level-value">8</span>
+                            </div>
+                            <div class="profile-rank">
+                                <span class="rank-label">Rank</span>
+                                <span class="rank-value">#1,243</span>
+                            </div>
+                            <div class="profile-joined">
+                                <span class="joined-label">Member Since</span>
+                                <span class="joined-value">May 2023</span>
+                            </div>
+                        </div>
+                        <div class="profile-bio">
+                            "Pushing myself to the limits every day. Fitness enthusiast and coding ninja."
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="edit-profile-button">EDIT PROFILE</button>
+                        <button class="share-profile-button">SHARE PROFILE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-stats-container">
+                <section class="profile-stats">
+                    <div class="section-header">
+                        <h2>YOUR <span class="highlight">STATS</span></h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-icon challenges-completed"></div>
+                            <div class="stat-details">
+                                <h3>Challenges Completed</h3>
+                                <div class="stat-value">24</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon total-points"></div>
+                            <div class="stat-details">
+                                <h3>Total Points</h3>
+                                <div class="stat-value">3,560</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon current-streak"></div>
+                            <div class="stat-details">
+                                <h3>Current Streak</h3>
+                                <div class="stat-value">7 days</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon longest-streak"></div>
+                            <div class="stat-details">
+                                <h3>Longest Streak</h3>
+                                <div class="stat-value">12 days</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon chc-earned"></div>
+                            <div class="stat-details">
+                                <h3>CHC Earned</h3>
+                                <div class="stat-value">194</div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon completion-rate"></div>
+                            <div class="stat-details">
+                                <h3>Completion Rate</h3>
+                                <div class="stat-value">87%</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="challenge-distribution">
+                    <div class="section-header">
+                        <h2>CHALLENGE <span class="highlight">BREAKDOWN</span></h2>
+                    </div>
+                    <div class="distribution-chart">
+                        <div class="chart-container">
+                            <div class="chart-segment physical" style="--percentage: 45%;">
+                                <span class="segment-label">45%</span>
+                            </div>
+                            <div class="chart-segment mental" style="--percentage: 30%;">
+                                <span class="segment-label">30%</span>
+                            </div>
+                            <div class="chart-segment growth" style="--percentage: 25%;">
+                                <span class="segment-label">25%</span>
+                            </div>
+                            <div class="chart-center">
+                                <span>24</span>
+                                <span>Total</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color physical"></div>
+                                <div class="legend-label">Physical (11)</div>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color mental"></div>
+                                <div class="legend-label">Mental (7)</div>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color growth"></div>
+                                <div class="legend-label">Growth (6)</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="achievements">
+                <div class="section-header">
+                    <h2>YOUR <span class="highlight">ACHIEVEMENTS</span></h2>
+                    <div class="achievement-progress">15/42 Unlocked</div>
+                </div>
+                <div class="achievements-grid">
+                    <div class="achievement unlocked">
+                        <div class="achievement-icon">
+                            <img src="https://i.imgur.com/QpNtvxD.png" alt="First Step">
+                        </div>
+                        <div class="achievement-info">
+                            <h3>First Step</h3>
+                            <p>Complete your first challenge</p>
+                        </div>
+                        <div class="achievement-date">May 12, 2023</div>
+                    </div>
+                    <div class="achievement unlocked">
+                        <div class="achievement-icon">
+                            <img src="https://i.imgur.com/n9wK4WW.png" alt="Week Warrior">
+                        </div>
+                        <div class="achievement-info">
+                            <h3>Week Warrior</h3>
+                            <p>Complete challenges for 7 days in a row</p>
+                        </div>
+                        <div class="achievement-date">June 5, 2023</div>
+                    </div>
+                    <div class="achievement unlocked">
+                        <div class="achievement-icon">
+                            <img src="https://i.imgur.com/T93lIQz.png" alt="Mind Master">
+                        </div>
+                        <div class="achievement-info">
+                            <h3>Mind Master</h3>
+                            <p>Complete 5 mental challenges</p>
+                        </div>
+                        <div class="achievement-date">May 25, 2023</div>
+                    </div>
+                    <div class="achievement locked">
+                        <div class="achievement-icon">
+                            <img src="https://i.imgur.com/ePHvCkL.png" alt="Iron Will">
+                        </div>
+                        <div class="achievement-info">
+                            <h3>Iron Will</h3>
+                            <p>Maintain a 14-day streak</p>
+                        </div>
+                        <div class="achievement-progress-bar">
+                            <div class="progress-fill" style="width: 50%;"></div>
+                        </div>
+                        <div class="achievement-progress-text">7/14 days</div>
+                    </div>
+                    <div class="achievement unlocked">
+                        <div class="achievement-icon">
+                            <img src="https://i.imgur.com/8FU6kXH.png" alt="Early Riser">
+                        </div>
+                        <div class="achievement-info">
+                            <h3>Early Riser</h3>
+                            <p>Complete 3 challenges before 8 AM</p>
+                        </div>
+                        <div class="achievement-date">June 1, 2023</div>
+                    </div>
+                    <div class="achievement locked">
+                        <div class="achievement-icon">
+                            <img src="https://i.imgur.com/rYlrQIL.png" alt="Centurion">
+                        </div>
+                        <div class="achievement-info">
+                            <h3>Centurion</h3>
+                            <p>Earn 100 CHC tokens</p>
+                        </div>
+                        <div class="achievement-progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                        <div class="achievement-progress-text">90/100 CHC</div>
+                    </div>
+                </div>
+                <div class="view-all-achievements">
+                    <button class="view-all-button">VIEW ALL ACHIEVEMENTS</button>
+                </div>
+            </section>
+
+            <section class="recent-activity">
+                <div class="section-header">
+                    <h2>RECENT <span class="highlight">ACTIVITY</span></h2>
+                </div>
+                <div class="activity-timeline">
+                    <div class="activity-item">
+                        <div class="activity-icon completed"></div>
+                        <div class="activity-content">
+                            <div class="activity-header">
+                                <h3>Challenge Completed</h3>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                            <p>Completed "30-minute Jogging Session" challenge</p>
+                            <div class="activity-rewards">+210 XP, +5 CHC</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon achievement"></div>
+                        <div class="activity-content">
+                            <div class="activity-header">
+                                <h3>Achievement Unlocked</h3>
+                                <span class="activity-time">Yesterday</span>
+                            </div>
+                            <p>Earned "Week Warrior" achievement</p>
+                            <div class="activity-rewards">+100 XP, +10 CHC</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon purchase"></div>
+                        <div class="activity-content">
+                            <div class="activity-header">
+                                <h3>Marketplace Purchase</h3>
+                                <span class="activity-time">2 days ago</span>
+                            </div>
+                            <p>Purchased "Streak Shield" from the marketplace</p>
+                            <div class="activity-cost">-15 CHC</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon completed"></div>
+                        <div class="activity-content">
+                            <div class="activity-header">
+                                <h3>Challenge Completed</h3>
+                                <span class="activity-time">3 days ago</span>
+                            </div>
+                            <p>Completed "Learn 5 New Words in Spanish" challenge</p>
+                            <div class="activity-rewards">+180 XP, +4 CHC</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon levelup"></div>
+                        <div class="activity-content">
+                            <div class="activity-header">
+                                <h3>Level Up</h3>
+                                <span class="activity-time">5 days ago</span>
+                            </div>
+                            <p>Reached Level 8</p>
+                            <div class="activity-rewards">+200 XP, +20 CHC</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="ai-chat-button">
+                <span class="ai-icon">AI</span>
+                <span class="chat-text">Chat with AI Assistant</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="copyright">
+                © 2023 Challenger.AI - All rights reserved
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="pages.js"></script>
+</body>
+</html> 

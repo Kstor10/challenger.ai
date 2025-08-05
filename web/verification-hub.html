@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Hub - ChallengerAI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .verification-header {
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .verification-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0f3, #0ff);
+        }
+        
+        .verification-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin: 0 0 15px 0;
+            font-size: 2.2rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        .verification-header p {
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .verification-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .verification-stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            color: #0ff;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .verification-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+        
+        .verification-tab {
+            padding: 10px 20px;
+            background: rgba(20, 20, 30, 0.5);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 5px 5px 0 0;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .verification-tab.active {
+            background: rgba(0, 255, 255, 0.2);
+            color: #fff;
+            border-color: rgba(0, 255, 255, 0.4);
+        }
+        
+        .verification-tab:hover:not(.active) {
+            background: rgba(20, 20, 30, 0.8);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .verification-rewards {
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .verification-rewards h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ffee00;
+            margin: 0 0 15px 0;
+            font-size: 1.5rem;
+        }
+        
+        .verification-rewards p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+        }
+        
+        .rewards-highlight {
+            display: inline-block;
+            background: rgba(255, 238, 0, 0.1);
+            border: 1px solid rgba(255, 238, 0, 0.3);
+            color: #ffee00;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .submission-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .submission-card {
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .submission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 255, 255, 0.5);
+        }
+        
+        .submission-header {
+            background: rgba(15, 15, 25, 0.7);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .submission-user {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .user-name {
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .submission-meta {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .challenge-type {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .challenge-type.physical {
+            background: rgba(0, 153, 76, 0.2);
+            color: #0f9;
+            border: 1px solid rgba(0, 153, 76, 0.4);
+        }
+        
+        .challenge-type.mental {
+            background: rgba(153, 51, 255, 0.2);
+            color: #93f;
+            border: 1px solid rgba(153, 51, 255, 0.4);
+        }
+        
+        .challenge-type.growth {
+            background: rgba(255, 153, 51, 0.2);
+            color: #f93;
+            border: 1px solid rgba(255, 153, 51, 0.4);
+        }
+        
+        .stake-amount {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #ffee00;
+            font-weight: bold;
+        }
+        
+        .submission-content {
+            padding: 20px;
+        }
+        
+        .challenge-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin: 0 0 15px 0;
+            font-size: 1.5rem;
+        }
+        
+        .submission-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .video-container {
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .video-container video {
+            width: 100%;
+            max-height: 400px;
+            display: block;
+        }
+        
+        .verification-progress {
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(15, 15, 25, 0.7);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9900, #ffcc00);
+            border-radius: 4px;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+        }
+        
+        .verification-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .verification-button {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 5px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .approve-button {
+            background: linear-gradient(90deg, #0f3, #0ff);
+            color: #111;
+        }
+        
+        .reject-button {
+            background: rgba(255, 51, 102, 0.2);
+            border: 1px solid rgba(255, 51, 102, 0.4);
+            color: #f36;
+        }
+        
+        .verification-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .approve-button:hover {
+            box-shadow: 0 5px 15px rgba(0, 255, 102, 0.3);
+        }
+        
+        .reject-button:hover {
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.3);
+        }
+        
+        .verification-button i {
+            font-size: 1.2rem;
+        }
+        
+        .verification-count {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .count-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .count-approve {
+            color: #0f9;
+        }
+        
+        .count-reject {
+            color: #f36;
+        }
+        
+        .count-value {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: rgba(0, 255, 255, 0.5);
+        }
+        
+        .empty-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+        
+        .empty-message {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .pagination-button {
+            padding: 8px 15px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 5px;
+            color: #0ff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination-button:hover:not(.disabled) {
+            background: rgba(0, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .pagination-button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .pagination-info {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @media (max-width: 768px) {
+            .verification-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .verification-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .verification-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">CHALLENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenges.html">Challenges</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="verification-hub.html" class="active">Verification</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div class="chc-balance">
+                    <span class="currency-icon">CHC</span>
+                    <span class="balance-amount">127</span>
+                </div>
+                <div class="user-avatar" id="profile-dropdown-trigger">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                    <div class="profile-dropdown">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" id="logout-button">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="verification-header">
+                <h1>CHALLENGE <span style="color: #0ff;">VERIFICATION</span></h1>
+                <p>Review and verify the challenge submissions of other users. Earn CHC tokens for each legitimate verification you perform.</p>
+                
+                <div class="verification-stats">
+                    <div class="verification-stat">
+                        <div class="stat-value">87</div>
+                        <div class="stat-label">Pending Verifications</div>
+                    </div>
+                    <div class="verification-stat">
+                        <div class="stat-value">936</div>
+                        <div class="stat-label">Verified Today</div>
+                    </div>
+                    <div class="verification-stat">
+                        <div class="stat-value">43</div>
+                        <div class="stat-label">Your Verifications</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="verification-rewards">
+                <h2>EARN WHILE VERIFYING</h2>
+                <p>Help maintain the integrity of our challenge system by verifying submissions and earn rewards.</p>
+                <div class="rewards-highlight">Earn 1 CHC for every 5 legitimate verifications</div>
+                <p>Your verification accuracy: <strong>97%</strong> (Excellent)</p>
+            </div>
+            
+            <div class="verification-tabs">
+                <div class="verification-tab active">All Submissions</div>
+                <div class="verification-tab">Physical</div>
+                <div class="verification-tab">Mental</div>
+                <div class="verification-tab">Growth</div>
+                <div class="verification-tab">High Stakes</div>
+            </div>
+            
+            <div class="submission-grid">
+                <div class="submission-card">
+                    <div class="submission-header">
+                        <div class="submission-user">
+                            <div class="user-avatar">
+                                <img src="https://i.pravatar.cc/150?img=33" alt="User Avatar">
+                            </div>
+                            <div class="user-name">CyberNinja42</div>
+                        </div>
+                        <div class="submission-meta">
+                            <span class="challenge-type physical">Physical</span>
+                            <div class="stake-amount">20 CHC</div>
+                        </div>
+                    </div>
+                    <div class="submission-content">
+                        <h3 class="challenge-title">Complete 50 Pushups</h3>
+                        <p class="submission-description">I completed all 50 pushups in 5 sets of 10 as suggested. It was tough but I managed to push through. The video shows my last set of 10 to prove form and completion.</p>
+                        
+                        <div class="video-container">
+                            <video controls>
+                                <source src="#" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        
+                        <div class="verification-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>4/10 verifications (6 more needed)</span>
+                                <span>40%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="verification-actions">
+                            <button class="verification-button approve-button">
+                                <i>✓</i> APPROVE
+                            </button>
+                            <button class="verification-button reject-button">
+                                <i>✗</i> REJECT
+                            </button>
+                        </div>
+                        
+                        <div class="verification-count">
+                            <div class="count-item count-approve">
+                                <i>✓</i>
+                                <span class="count-value">4</span> Approvals
+                            </div>
+                            <div class="count-item count-reject">
+                                <i>✗</i>
+                                <span class="count-value">0</span> Rejections
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="submission-card">
+                    <div class="submission-header">
+                        <div class="submission-user">
+                            <div class="user-avatar">
+                                <img src="https://i.pravatar.cc/150?img=41" alt="User Avatar">
+                            </div>
+                            <div class="user-name">QuantumLeap</div>
+                        </div>
+                        <div class="submission-meta">
+                            <span class="challenge-type mental">Mental</span>
+                            <div class="stake-amount">15 CHC</div>
+                        </div>
+                    </div>
+                    <div class="submission-content">
+                        <h3 class="challenge-title">Solve 3 Logic Puzzles</h3>
+                        <p class="submission-description">I solved three difficult logic puzzles from the recommended puzzle site. The video shows my thought process and solutions for each one.</p>
+                        
+                        <div class="video-container">
+                            <video controls>
+                                <source src="#" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        
+                        <div class="verification-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 70%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>7/10 verifications (3 more needed)</span>
+                                <span>70%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="verification-actions">
+                            <button class="verification-button approve-button">
+                                <i>✓</i> APPROVE
+                            </button>
+                            <button class="verification-button reject-button">
+                                <i>✗</i> REJECT
+                            </button>
+                        </div>
+                        
+                        <div class="verification-count">
+                            <div class="count-item count-approve">
+                                <i>✓</i>
+                                <span class="count-value">6</span> Approvals
+                            </div>
+                            <div class="count-item count-reject">
+                                <i>✗</i>
+                                <span class="count-value">1</span> Rejection
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="submission-card">
+                    <div class="submission-header">
+                        <div class="submission-user">
+                            <div class="user-avatar">
+                                <img src="https://i.pravatar.cc/150?img=25" alt="User Avatar">
+                            </div>
+                            <div class="user-name">NeonWarrior</div>
+                        </div>
+                        <div class="submission-meta">
+                            <span class="challenge-type growth">Growth</span>
+                            <div class="stake-amount">35 CHC</div>
+                        </div>
+                    </div>
+                    <div class="submission-content">
+                        <h3 class="challenge-title">Journal Writing for 30 Minutes</h3>
+                        <p class="submission-description">I spent 30 minutes journaling about my goals and reflecting on my progress. I've included a time-lapse video showing the entire process and pages filled.</p>
+                        
+                        <div class="video-container">
+                            <video controls>
+                                <source src="#" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        
+                        <div class="verification-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 20%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>2/10 verifications (8 more needed)</span>
+                                <span>20%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="verification-actions">
+                            <button class="verification-button approve-button">
+                                <i>✓</i> APPROVE
+                            </button>
+                            <button class="verification-button reject-button">
+                                <i>✗</i> REJECT
+                            </button>
+                        </div>
+                        
+                        <div class="verification-count">
+                            <div class="count-item count-approve">
+                                <i>✓</i>
+                                <span class="count-value">2</span> Approvals
+                            </div>
+                            <div class="count-item count-reject">
+                                <i>✗</i>
+                                <span class="count-value">0</span> Rejections
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <button class="pagination-button disabled">Previous</button>
+                <span class="pagination-info">Page 1 of 3</span>
+                <button class="pagination-button">Next</button>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="ai-chat-button">
+                <span class="ai-icon">AI</span>
+                <span class="chat-text">Chat with AI Assistant</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="copyright">
+                © 2023 Challenger.AI - All rights reserved
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="pages.js"></script>
+    <script src="components/ai-chat-modal.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize user dropdown
+            const profileDropdownTrigger = document.getElementById('profile-dropdown-trigger');
+            if (profileDropdownTrigger) {
+                profileDropdownTrigger.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+                
+                // Close dropdown when clicking elsewhere
+                document.addEventListener('click', function(e) {
+                    if (!profileDropdownTrigger.contains(e.target)) {
+                        profileDropdownTrigger.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Tab switching
+            const tabs = document.querySelectorAll('.verification-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // In a real app, would filter submissions based on selected tab
+                    const tabName = this.textContent;
+                    
+                    // Simulate filtering (would be replaced with actual filtering)
+                    if (typeof showNotification === 'function') {
+                        showNotification(`Showing ${tabName.toLowerCase()} submissions`, 'info');
+                    }
+                });
+            });
+            
+            // Verification actions
+            const approveButtons = document.querySelectorAll('.approve-button');
+            const rejectButtons = document.querySelectorAll('.reject-button');
+            
+            approveButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const submissionCard = this.closest('.submission-card');
+                    const challengeTitle = submissionCard.querySelector('.challenge-title').textContent;
+                    const userName = submissionCard.querySelector('.user-name').textContent;
+                    
+                    // Update approval count
+                    const approvalCountEl = submissionCard.querySelector('.count-approve .count-value');
+                    let approvalCount = parseInt(approvalCountEl.textContent);
+                    approvalCount += 1;
+                    approvalCountEl.textContent = approvalCount;
+                    
+                    // Update progress bar
+                    const progressFill = submissionCard.querySelector('.progress-fill');
+                    const progressText = submissionCard.querySelector('.progress-text span:first-child');
+                    const totalNeeded = 10;
+                    const currentVerifications = approvalCount;
+                    const percentage = (currentVerifications / totalNeeded) * 100;
+                    
+                    progressFill.style.width = `${percentage}%`;
+                    progressText.textContent = `${currentVerifications}/${totalNeeded} verifications (${totalNeeded - currentVerifications} more needed)`;
+                    
+                    // Disable both buttons
+                    this.disabled = true;
+                    submissionCard.querySelector('.reject-button').disabled = true;
+                    
+                    // Add visual feedback
+                    this.style.opacity = '0.7';
+                    submissionCard.querySelector('.reject-button').style.opacity = '0.7';
+                    
+                    // Show notification
+                    if (typeof showNotification === 'function') {
+                        showNotification(`You've approved ${userName}'s "${challengeTitle}" challenge!`, 'success');
+                    }
+                    
+                    // Check if challenge is fully verified
+                    if (currentVerifications >= totalNeeded) {
+                        // In a real app, this would trigger the reward distribution
+                        
+                        // Show completion message
+                        setTimeout(() => {
+                            submissionCard.innerHTML = `
+                                <div class="submission-content" style="text-align: center; padding: 30px;">
+                                    <h3 class="challenge-title">Challenge Fully Verified!</h3>
+                                    <div style="font-size: 4rem; margin: 20px 0;">🎉</div>
+                                    <p>This challenge has received all necessary verifications and the rewards have been distributed.</p>
+                                </div>
+                            `;
+                            
+                            if (typeof showNotification === 'function') {
+                                showNotification(`${userName}'s challenge is now fully verified! They've received their rewards.`, 'success');
+                            }
+                        }, 1000);
+                    }
+                    
+                    // In a real app, track user's verification count
+                    const userVerificationCount = document.querySelector('.verification-stat:nth-child(3) .stat-value');
+                    const currentCount = parseInt(userVerificationCount.textContent);
+                    userVerificationCount.textContent = currentCount + 1;
+                    
+                    // Award CHC for every 5 verifications
+                    if ((currentCount + 1) % 5 === 0) {
+                        // Update user's CHC balance display
+                        const balanceElement = document.querySelector('.balance-amount');
+                        if (balanceElement) {
+                            const currentBalance = parseInt(balanceElement.textContent);
+                            const newBalance = currentBalance + 1;
+                            balanceElement.textContent = newBalance;
+                            
+                            // Visual effect for gaining CHC
+                            balanceElement.style.color = '#00ff66';
+                            setTimeout(() => {
+                                balanceElement.style.color = '#ffee00';
+                            }, 1500);
+                        }
+                        
+                        if (typeof showNotification === 'function') {
+                            showNotification(`You've completed 5 verifications! +1 CHC awarded.`, 'success');
+                        }
+                    }
+                });
+            });
+            
+            rejectButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const submissionCard = this.closest('.submission-card');
+                    const challengeTitle = submissionCard.querySelector('.challenge-title').textContent;
+                    const userName = submissionCard.querySelector('.user-name').textContent;
+                    
+                    // Confirm rejection
+                    if (confirm(`Are you sure you want to reject this challenge submission? This will count against the user's stake.`)) {
+                        // Update rejection count
+                        const rejectionCountEl = submissionCard.querySelector('.count-reject .count-value');
+                        let rejectionCount = parseInt(rejectionCountEl.textContent);
+                        rejectionCount += 1;
+                        rejectionCountEl.textContent = rejectionCount;
+                        
+                        // Disable both buttons
+                        this.disabled = true;
+                        submissionCard.querySelector('.approve-button').disabled = true;
+                        
+                        // Add visual feedback
+                        this.style.opacity = '0.7';
+                        submissionCard.querySelector('.approve-button').style.opacity = '0.7';
+                        
+                        // Show notification
+                        if (typeof showNotification === 'function') {
+                            showNotification(`You've rejected ${userName}'s "${challengeTitle}" challenge.`, 'warning');
+                        }
+                        
+                        // In a real app, this would contribute to the rejection count
+                        
+                        // Check if challenge has too many rejections (3 or more)
+                        if (rejectionCount >= 3) {
+                            // Show rejection message
+                            setTimeout(() => {
+                                submissionCard.innerHTML = `
+                                    <div class="submission-content" style="text-align: center; padding: 30px;">
+                                        <h3 class="challenge-title">Challenge Rejected</h3>
+                                        <div style="font-size: 4rem; margin: 20px 0;">❌</div>
+                                        <p>This challenge has been rejected by the community. The staked CHC has been forfeited.</p>
+                                    </div>
+                                `;
+                                
+                                if (typeof showNotification === 'function') {
+                                    showNotification(`${userName}'s challenge has been rejected by the community.`, 'error');
+                                }
+                            }, 1000);
+                        }
+                        
+                        // In a real app, track user's verification count
+                        const userVerificationCount = document.querySelector('.verification-stat:nth-child(3) .stat-value');
+                        const currentCount = parseInt(userVerificationCount.textContent);
+                        userVerificationCount.textContent = currentCount + 1;
+                        
+                        // Award CHC for every 5 verifications
+                        if ((currentCount + 1) % 5 === 0) {
+                            // Update user's CHC balance display
+                            const balanceElement = document.querySelector('.balance-amount');
+                            if (balanceElement) {
+                                const currentBalance = parseInt(balanceElement.textContent);
+                                const newBalance = currentBalance + 1;
+                                balanceElement.textContent = newBalance;
+                                
+                                // Visual effect for gaining CHC
+                                balanceElement.style.color = '#00ff66';
+                                setTimeout(() => {
+                                    balanceElement.style.color = '#ffee00';
+                                }, 1500);
+                            }
+                            
+                            if (typeof showNotification === 'function') {
+                                showNotification(`You've completed 5 verifications! +1 CHC awarded.`, 'success');
+                            }
+                        }
+                    }
+                });
+            });
+            
+            // Pagination
+            const paginationButtons = document.querySelectorAll('.pagination-button:not(.disabled)');
+            paginationButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // In a real app, this would load the next/previous page of submissions
+                    if (typeof showNotification === 'function') {
+                        showNotification('Loading more submissions...', 'info');
+                    }
+                    
+                    // Simulate loading new content
+                    setTimeout(() => {
+                        // This is just a simulation - in a real app, would fetch and render new submissions
+                        if (typeof showNotification === 'function') {
+                            showNotification('More submissions loaded', 'success');
+                        }
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

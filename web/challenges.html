@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges - ChalengerAI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">CHALENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenges.html" class="active">Challenges</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div class="chc-balance">
+                    <span class="currency-icon">CHC</span>
+                    <span class="balance-amount">127</span>
+                </div>
+                <div class="user-avatar" id="profile-dropdown-trigger">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                    <div class="profile-dropdown">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" id="logout-button">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="page-header">
+                <h1>YOUR <span class="highlight">CHALLENGES</span></h1>
+                <div class="filter-controls">
+                    <select id="challenge-filter">
+                        <option value="all">All Challenges</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="physical">Physical</option>
+                        <option value="mental">Mental</option>
+                        <option value="growth">Personal Growth</option>
+                    </select>
+                </div>
+            </div>
+
+            <section class="active-challenge">
+                <div class="section-header">
+                    <h2>TODAY'S <span class="highlight">CHALLENGE</span></h2>
+                    <div class="timer">23:45:12</div>
+                </div>
+                <div class="challenge-card active">
+                    <div class="challenge-type physical">PHYSICAL</div>
+                    <h3>Complete 50 Pushups</h3>
+                    <p>Break it down into 5 sets of 10 throughout the day. Push yourself to the limit!</p>
+                    
+                    <div class="challenge-stakes">
+                        <div class="stakes-slider-container">
+                            <label for="stakes-amount">Stake Amount: <span id="stakes-value">10</span> CHC</label>
+                            <input type="range" id="stakes-amount" min="5" max="50" value="10" class="stakes-slider">
+                            <div class="stakes-info">
+                                <div class="potential-reward">
+                                    <span class="info-label">Potential Reward:</span>
+                                    <span class="info-value" id="potential-reward">15 CHC</span>
+                                </div>
+                                <div class="potential-loss">
+                                    <span class="info-label">Potential Loss:</span>
+                                    <span class="info-value" id="potential-loss">10 CHC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-rewards">
+                        <div class="reward">
+                            <span class="reward-icon">🏆</span>
+                            <span class="reward-value">250 XP</span>
+                        </div>
+                        <div class="reward">
+                            <span class="reward-icon">💰</span>
+                            <span class="reward-value">15 CHC</span>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-actions">
+                        <button class="action-button accept">ACCEPT CHALLENGE</button>
+                        <button class="action-button replace">NEW CHALLENGE</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="upcoming-challenges">
+                <div class="section-header">
+                    <h2>UPCOMING <span class="highlight">CHALLENGES</span></h2>
+                </div>
+                <div class="challenges-grid">
+                    <div class="challenge-card upcoming">
+                        <div class="challenge-type mental">MENTAL</div>
+                        <div class="challenge-date">Tomorrow</div>
+                        <h3>Solve 3 Logic Puzzles</h3>
+                        <p>Sharpen your mind with these challenging puzzles. Take your time and stay focused.</p>
+                        <div class="challenge-rewards">
+                            <div class="reward">
+                                <span class="reward-icon">⭐</span>
+                                <span class="reward-value">150 XP</span>
+                            </div>
+                            <div class="reward">
+                                <span class="reward-icon">CHC</span>
+                                <span class="reward-value">3 CHC</span>
+                            </div>
+                        </div>
+                        <button class="action-button replace">CHANGE CHALLENGE</button>
+                    </div>
+                    <div class="challenge-card upcoming">
+                        <div class="challenge-type growth">GROWTH</div>
+                        <div class="challenge-date">In 2 days</div>
+                        <h3>Read 30 Pages of a Book</h3>
+                        <p>Dive into a book that challenges your perspective. Take notes on key insights.</p>
+                        <div class="challenge-rewards">
+                            <div class="reward">
+                                <span class="reward-icon">⭐</span>
+                                <span class="reward-value">200 XP</span>
+                            </div>
+                            <div class="reward">
+                                <span class="reward-icon">CHC</span>
+                                <span class="reward-value">4 CHC</span>
+                            </div>
+                        </div>
+                        <button class="action-button replace">CHANGE CHALLENGE</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="challenge-history">
+                <div class="section-header">
+                    <h2>CHALLENGE <span class="highlight">HISTORY</span></h2>
+                </div>
+                <div class="challenges-table">
+                    <div class="table-header">
+                        <div class="col date">Date</div>
+                        <div class="col type">Type</div>
+                        <div class="col challenge">Challenge</div>
+                        <div class="col status">Status</div>
+                        <div class="col rewards">Rewards</div>
+                    </div>
+                    <div class="table-body">
+                        <div class="table-row completed">
+                            <div class="col date">June 10, 2023</div>
+                            <div class="col type"><span class="badge physical">PHYSICAL</span></div>
+                            <div class="col challenge">30-minute Jogging Session</div>
+                            <div class="col status"><span class="status-badge completed">Completed</span></div>
+                            <div class="col rewards">210 XP, 5 CHC</div>
+                        </div>
+                        <div class="table-row completed">
+                            <div class="col date">June 9, 2023</div>
+                            <div class="col type"><span class="badge mental">MENTAL</span></div>
+                            <div class="col challenge">Learn 5 New Words in Spanish</div>
+                            <div class="col status"><span class="status-badge completed">Completed</span></div>
+                            <div class="col rewards">180 XP, 4 CHC</div>
+                        </div>
+                        <div class="table-row failed">
+                            <div class="col date">June 8, 2023</div>
+                            <div class="col type"><span class="badge growth">GROWTH</span></div>
+                            <div class="col challenge">Write a Gratitude Journal</div>
+                            <div class="col status"><span class="status-badge failed">Failed</span></div>
+                            <div class="col rewards">0 XP, 0 CHC</div>
+                        </div>
+                        <div class="table-row completed">
+                            <div class="col date">June 7, 2023</div>
+                            <div class="col type"><span class="badge physical">PHYSICAL</span></div>
+                            <div class="col challenge">100 Jumping Jacks</div>
+                            <div class="col status"><span class="status-badge completed">Completed</span></div>
+                            <div class="col rewards">150 XP, 3 CHC</div>
+                        </div>
+                        <div class="table-row completed">
+                            <div class="col date">June 6, 2023</div>
+                            <div class="col type"><span class="badge mental">MENTAL</span></div>
+                            <div class="col challenge">Solve a Sudoku Puzzle</div>
+                            <div class="col status"><span class="status-badge completed">Completed</span></div>
+                            <div class="col rewards">190 XP, 4 CHC</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pagination">
+                    <button class="pagination-button disabled">Previous</button>
+                    <span class="pagination-info">Page 1 of 5</span>
+                    <button class="pagination-button">Next</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="ai-chat-button">
+                <span class="ai-icon">AI</span>
+                <span class="chat-text">Chat with AI Assistant</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="copyright">
+                © 2023 Chalenger.AI - All rights reserved
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script type="module">
+        import { getCurrentUser, getProfile, getTodayChallenge, completeChallenge } from './supabase.js';
+        import { getPersonalizedChallenge } from './ai-service.js';
+        import { supabase } from './supabase.js';
+        
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Check if user is logged in
+            const { data: currentUser, error } = await getCurrentUser();
+            
+            if (!currentUser || error) {
+                // Redirect to login if not logged in
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Load user profile
+            await loadUserProfile(currentUser.id);
+            
+            // Load today's challenge
+            await loadTodayChallenge(currentUser.id);
+            
+            // Load challenge history
+            await loadChallengeHistory(currentUser.id);
+            
+            // Load upcoming challenges
+            await loadUpcomingChallenges(currentUser.id);
+            
+            // Setup event listeners
+            setupEventListeners(currentUser.id);
+        });
+        
+        async function loadUserProfile(userId) {
+            const { data: profile, error } = await getProfile(userId);
+            
+            if (profile && !error) {
+                // Update CHC balance
+                document.querySelector('.balance-amount').textContent = profile.token_balance;
+                
+                // Update user avatar
+                const avatarImg = document.querySelector('.user-avatar img');
+                if (profile.avatar_url) {
+                    avatarImg.src = profile.avatar_url;
+                }
+            }
+        }
+        
+        async function loadTodayChallenge(userId) {
+            const { data: userChallenge, error } = await getTodayChallenge(userId);
+            
+            if (error) {
+                console.error('Error loading today\'s challenge:', error);
+                return;
+            }
+            
+            const challengeCard = document.querySelector('.challenge-card.active');
+            
+            // If no challenge exists for today, show placeholder or generate one
+            if (!userChallenge) {
+                challengeCard.innerHTML = `
+                    <h3>No Challenge Yet</h3>
+                    <p>You don't have a challenge assigned for today yet.</p>
+                    <div class="challenge-actions">
+                        <button class="action-button accept" id="generate-challenge">GENERATE CHALLENGE</button>
+                    </div>
+                `;
+                
+                // Add event listener to generate challenge button
+                document.getElementById('generate-challenge').addEventListener('click', async () => {
+                    // Show loading state
+                    document.getElementById('generate-challenge').innerHTML = '<span class="loading-indicator"></span> GENERATING...';
+                    document.getElementById('generate-challenge').disabled = true;
+                    
+                    try {
+                        // Get user preferences
+                        const { data: profile } = await getProfile(userId);
+                        const userPreferences = profile ? {
+                            interests: profile.interests || [],
+                            skill_level: profile.skill_level || 'beginner',
+                            challenge_preferences: profile.challenge_preferences || {}
+                        } : null;
+                        
+                        // Generate personalized challenge using AI
+                        const { challenge, error } = await getPersonalizedChallenge(userId, userPreferences);
+                        
+                        if (error) {
+                            throw new Error(error.message);
+                        }
+                        
+                        // Save challenge to database
+                        const { data: newChallenge, error: saveError } = await savePersonalizedChallenge(userId, challenge);
+                        
+                        if (saveError) {
+                            throw new Error(saveError.message);
+                        }
+                        
+                        // Reload the page to show the new challenge
+                        window.location.reload();
+                    } catch (err) {
+                        showNotification('Failed to generate challenge: ' + err.message, 'error');
+                        document.getElementById('generate-challenge').textContent = 'TRY AGAIN';
+                        document.getElementById('generate-challenge').disabled = false;
+                    }
+                });
+                
+                return;
+            }
+            
+            // Update challenge card with real data
+            const typeElement = challengeCard.querySelector('.challenge-type');
+            const titleElement = challengeCard.querySelector('h3');
+            const descElement = challengeCard.querySelector('p');
+            const xpElement = challengeCard.querySelector('.reward-value');
+            const tokenElement = challengeCard.querySelector('.reward-value:nth-of-type(2)');
+            
+            if (userChallenge.challenge) {
+                typeElement.textContent = userChallenge.challenge.type;
+                typeElement.className = `challenge-type ${userChallenge.challenge.type.toLowerCase()}`;
+                titleElement.textContent = userChallenge.challenge.title;
+                descElement.textContent = userChallenge.challenge.description;
+                xpElement.textContent = `${userChallenge.challenge.xp_reward} XP`;
+                tokenElement.textContent = `${userChallenge.challenge.token_reward} CHC`;
+                
+                // Update button state based on challenge status
+                const acceptButton = challengeCard.querySelector('.action-button.accept');
+                const replaceButton = challengeCard.querySelector('.action-button.replace');
+                
+                if (userChallenge.status === 'completed') {
+                    acceptButton.textContent = 'COMPLETED';
+                    acceptButton.disabled = true;
+                    acceptButton.classList.add('completed');
+                    replaceButton.style.display = 'none';
+                } else if (userChallenge.status === 'pending') {
+                    acceptButton.textContent = 'MARK AS COMPLETED';
+                    acceptButton.dataset.challengeId = userChallenge.id;
+                } else if (userChallenge.status === 'failed') {
+                    acceptButton.textContent = 'FAILED';
+                    acceptButton.disabled = true;
+                    acceptButton.classList.add('failed');
+                    replaceButton.style.display = 'none';
+                }
+            }
+            
+            // Update timer
+            updateChallengeTimer();
+        }
+        
+        async function loadChallengeHistory(userId) {
+            // In a real implementation, you would fetch this from Supabase
+            // For now, we'll keep the mock data
+            
+            // Example of what the real implementation would look like:
+            /*
+            const { data: history, error } = await supabase
+                .from('user_challenges')
+                .select(`
+                    *,
+                    challenge:challenges(*)
+                `)
+                .eq('user_id', userId)
+                .neq('date', new Date().toISOString().split('T')[0])
+                .order('date', { ascending: false })
+                .limit(10);
+                
+            if (error) {
+                console.error('Error loading challenge history:', error);
+                return;
+            }
+            
+            const tableBody = document.querySelector('.challenges-table .table-body');
+            tableBody.innerHTML = '';
+            
+            if (history.length === 0) {
+                tableBody.innerHTML = '<div class="no-data">No challenge history yet</div>';
+                return;
+            }
+            
+            history.forEach(item => {
+                const date = new Date(item.date).toLocaleDateString();
+                const statusClass = item.status === 'completed' ? 'completed' : 'failed';
+                
+                tableBody.innerHTML += `
+                    <div class="table-row ${statusClass}">
+                        <div class="col date">${date}</div>
+                        <div class="col type"><span class="badge ${item.challenge.type.toLowerCase()}">${item.challenge.type}</span></div>
+                        <div class="col challenge">${item.challenge.title}</div>
+                        <div class="col status"><span class="status-badge ${statusClass}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span></div>
+                        <div class="col rewards">${item.challenge.xp_reward} XP, ${item.challenge.token_reward} CHC</div>
+                    </div>
+                `;
+            });
+            */
+        }
+        
+        async function loadUpcomingChallenges(userId) {
+            try {
+                // Get user preferences
+                const { data: profile } = await getProfile(userId);
+                const userPreferences = profile ? {
+                    interests: profile.interests || [],
+                    skill_level: profile.skill_level || 'beginner',
+                    challenge_preferences: profile.challenge_preferences || {}
+                } : null;
+                
+                // Get upcoming personalized challenges
+                const upcomingChallenges = [];
+                
+                // Generate two upcoming challenges
+                for (let i = 0; i < 2; i++) {
+                    const dayOffset = i + 1; // tomorrow, day after tomorrow
+                    const { challenge } = await getPersonalizedChallenge(userId, userPreferences);
+                    if (challenge) {
+                        upcomingChallenges.push({
+                            ...challenge,
+                            dayOffset
+                        });
+                    }
+                }
+                
+                // Update UI with upcoming challenges
+                const challengesGrid = document.querySelector('.upcoming-challenges .challenges-grid');
+                if (!challengesGrid) return;
+                
+                challengesGrid.innerHTML = '';
+                
+                if (upcomingChallenges.length === 0) {
+                    challengesGrid.innerHTML = '<div class="no-data">No upcoming challenges</div>';
+                    return;
+                }
+                
+                upcomingChallenges.forEach(challenge => {
+                    const dayText = challenge.dayOffset === 1 ? 'Tomorrow' : `In ${challenge.dayOffset} days`;
+                    
+                    challengesGrid.innerHTML += `
+                        <div class="challenge-card upcoming">
+                            <div class="challenge-type ${challenge.type.toLowerCase()}">${challenge.type}</div>
+                            <div class="challenge-date">${dayText}</div>
+                            <h3>${challenge.title}</h3>
+                            <p>${challenge.description}</p>
+                            <div class="challenge-rewards">
+                                <div class="reward">
+                                    <span class="reward-icon">⭐</span>
+                                    <span class="reward-value">${challenge.xp_reward} XP</span>
+                                </div>
+                                <div class="reward">
+                                    <span class="reward-icon">CHC</span>
+                                    <span class="reward-value">${challenge.token_reward} CHC</span>
+                                </div>
+                            </div>
+                            <button class="action-button replace">CHANGE CHALLENGE</button>
+                        </div>
+                    `;
+                });
+                
+                // Add event listeners to change challenge buttons
+                document.querySelectorAll('.upcoming-challenges .action-button.replace').forEach((button, index) => {
+                    button.addEventListener('click', async () => {
+                        button.innerHTML = '<span class="loading-indicator"></span> CHANGING...';
+                        button.disabled = true;
+                        
+                        try {
+                            const { challenge } = await getPersonalizedChallenge(userId, userPreferences);
+                            if (challenge) {
+                                const card = button.closest('.challenge-card');
+                                const dayOffset = upcomingChallenges[index].dayOffset;
+                                const dayText = dayOffset === 1 ? 'Tomorrow' : `In ${dayOffset} days`;
+                                
+                                card.querySelector('.challenge-type').textContent = challenge.type;
+                                card.querySelector('.challenge-type').className = `challenge-type ${challenge.type.toLowerCase()}`;
+                                card.querySelector('h3').textContent = challenge.title;
+                                card.querySelector('p').textContent = challenge.description;
+                                card.querySelector('.reward-value').textContent = `${challenge.xp_reward} XP`;
+                                card.querySelector('.reward-value:nth-of-type(2)').textContent = `${challenge.token_reward} CHC`;
+                                
+                                // Update the challenge in our array
+                                upcomingChallenges[index] = {
+                                    ...challenge,
+                                    dayOffset
+                                };
+                                
+                                showNotification('Challenge updated successfully', 'success');
+                            }
+                        } catch (error) {
+                            showNotification('Failed to change challenge', 'error');
+                        } finally {
+                            button.textContent = 'CHANGE CHALLENGE';
+                            button.disabled = false;
+                        }
+                    });
+                });
+            } catch (error) {
+                console.error('Error loading upcoming challenges:', error);
+            }
+        }
+        
+        function setupEventListeners(userId) {
+            // Challenge completion
+            const acceptButton = document.querySelector('.challenge-card.active .action-button.accept');
+            if (acceptButton && acceptButton.textContent === 'MARK AS COMPLETED') {
+                acceptButton.addEventListener('click', async () => {
+                    const challengeId = acceptButton.dataset.challengeId;
+                    
+                    // Show loading state
+                    acceptButton.innerHTML = '<span class="loading-indicator"></span> COMPLETING...';
+                    acceptButton.disabled = true;
+                    
+                    // Complete the challenge
+                    const { data, error } = await completeChallenge(challengeId);
+                    
+                    if (error) {
+                        showNotification('Failed to complete challenge: ' + error.message, 'error');
+                        acceptButton.textContent = 'MARK AS COMPLETED';
+                        acceptButton.disabled = false;
+                        return;
+                    }
+                    
+                    // Update UI
+                    acceptButton.textContent = 'COMPLETED';
+                    acceptButton.disabled = true;
+                    acceptButton.classList.add('completed');
+                    document.querySelector('.challenge-card.active .action-button.replace').style.display = 'none';
+                    
+                    // Show success notification
+                    showNotification('Challenge completed! Rewards added to your account.', 'success');
+                    
+                    // Refresh the page after a short delay
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                });
+            }
+            
+            // Challenge replacement
+            const replaceButton = document.querySelector('.challenge-card.active .action-button.replace');
+            if (replaceButton) {
+                replaceButton.addEventListener('click', async () => {
+                    // In a real implementation, you would call a function to replace the challenge
+                    // For now, we'll just show a notification
+                    showNotification('Challenge replacement not implemented yet', 'info');
+                });
+            }
+            
+            // Stakes slider
+            const stakesSlider = document.getElementById('stakes-amount');
+            if (stakesSlider) {
+                stakesSlider.addEventListener('input', () => {
+                    const value = stakesSlider.value;
+                    document.getElementById('stakes-value').textContent = value;
+                    document.getElementById('potential-loss').textContent = `${value} CHC`;
+                    document.getElementById('potential-reward').textContent = `${Math.floor(value * 1.5)} CHC`;
+                });
+            }
+            
+            // Filter challenges
+            const filterSelect = document.getElementById('challenge-filter');
+            if (filterSelect) {
+                filterSelect.addEventListener('change', () => {
+                    const filter = filterSelect.value;
+                    // In a real implementation, you would filter the challenges based on the selected option
+                    console.log('Filter selected:', filter);
+                });
+            }
+            
+            // Logout button
+            const logoutButton = document.getElementById('logout-button');
+            if (logoutButton) {
+                logoutButton.addEventListener('click', () => {
+                    // Clear user data from local storage
+                    localStorage.removeItem('user');
+                    
+                    // Redirect to login page
+                    window.location.href = 'login.html';
+                });
+            }
+            
+            // Profile dropdown
+            const profileDropdownTrigger = document.getElementById('profile-dropdown-trigger');
+            if (profileDropdownTrigger) {
+                profileDropdownTrigger.addEventListener('click', () => {
+                    const dropdown = document.querySelector('.profile-dropdown');
+                    dropdown.classList.toggle('active');
+                });
+                
+                // Close dropdown when clicking outside of it
+                document.addEventListener('click', (event) => {
+                    const dropdown = document.querySelector('.profile-dropdown');
+                    if (!profileDropdownTrigger.contains(event.target) && dropdown.classList.contains('active')) {
+                        dropdown.classList.remove('active');
+                    }
+                });
+            }
+        }
+        
+        function updateChallengeTimer() {
+            const timerElement = document.querySelector('.timer');
+            if (!timerElement) return;
+            
+            // Get the end of the current day
+            const now = new Date();
+            const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+            
+            // Update the timer
+            function updateTimer() {
+                const now = new Date();
+                const timeRemaining = Math.max(0, endOfDay - now);
+                
+                const hours = Math.floor(timeRemaining / (1000 * 60 * 60));
+                const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+                
+                timerElement.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeRemaining === 0) {
+                    // Day has ended, refresh the page to get the new challenge
+                    window.location.reload();
+                }
+            }
+            
+            // Update immediately and then every second
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+        
+        function showNotification(message, type = 'info') {
+            // Create notification element if it doesn't exist
+            let notification = document.querySelector('.notification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.className = 'notification';
+                document.body.appendChild(notification);
+            }
+            
+            // Set notification content and class
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            
+            // Show notification
+            notification.style.display = 'block';
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Helper function to save a personalized challenge
+        async function savePersonalizedChallenge(userId, challenge) {
+            // First, create the challenge record
+            const { data: newChallenge, error: challengeError } = await supabase
+                .from('challenges')
+                .insert({
+                    title: challenge.title,
+                    description: challenge.description,
+                    type: challenge.type,
+                    difficulty: challenge.difficulty || 'medium',
+                    xp_reward: challenge.xp_reward || 200,
+                    token_reward: challenge.token_reward || 5,
+                    created_by: 'ai',
+                    is_personalized: true,
+                })
+                .select()
+                .single();
+                
+            if (challengeError) {
+                return { error: challengeError };
+            }
+            
+            // Then, associate it with the user for today
+            const today = new Date().toISOString().split('T')[0];
+            const { data: userChallenge, error: userChallengeError } = await supabase
+                .from('user_challenges')
+                .insert({
+                    user_id: userId,
+                    challenge_id: newChallenge.id,
+                    date: today,
+                    status: 'pending'
+                })
+                .select()
+                .single();
+                
+            if (userChallengeError) {
+                return { error: userChallengeError };
+            }
+            
+            return { data: { ...userChallenge, challenge: newChallenge } };
+        }
+    </script>
+</body>
+</html> 

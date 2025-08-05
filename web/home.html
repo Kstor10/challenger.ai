@@ -1,0 +1,429 @@
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>UPGRADE YOUR <span class="highlight">REALITY</span></h1>
+            <p>Daily personalized challenges to level up your life. Earn ChallengeCoin. Become legendary.</p>
+            <button class="cta-button" id="get-started-btn">GET STARTED</button>
+        </div>
+        <div class="hero-image">
+            <div class="glow-effect"></div>
+            <img src="https://i.imgur.com/PYGMEpg.png" alt="Cyberpunk character">
+        </div>
+    </section>
+
+    <section class="daily-challenge">
+        <div class="section-header">
+            <h2>TODAY'S <span class="highlight">CHALLENGE</span></h2>
+            <div class="timer">23:45:12</div>
+        </div>
+        <div class="challenge-card">
+            <div class="challenge-type physical">PHYSICAL</div>
+            <h3>Complete 50 Pushups</h3>
+            <p>Break it down into 5 sets of 10 throughout the day. Push yourself to the limit!</p>
+            <div class="challenge-rewards">
+                <div class="reward">
+                    <span class="reward-icon">⭐</span>
+                    <span class="reward-value">250 XP</span>
+                </div>
+                <div class="reward">
+                    <span class="reward-icon">CHC</span>
+                    <span class="reward-value">5 CHC</span>
+                </div>
+            </div>
+            <div class="challenge-actions">
+                <button id="accept-challenge" class="action-button accept">
+                    <span class="button-text">Accept Challenge</span>
+                    <span class="button-loader"></span>
+                </button>
+                <button id="replace-challenge" class="action-button replace">
+                    <span class="button-text">Get Another</span>
+                    <span class="button-loader"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="section-header">
+            <h2>YOUR <span class="highlight">STATS</span></h2>
+        </div>
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon streak"></div>
+                <div class="stat-info">
+                    <h3>Current Streak</h3>
+                    <p class="stat-value">7 Days</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon challenges"></div>
+                <div class="stat-info">
+                    <h3>Challenges Completed</h3>
+                    <p class="stat-value">24</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon level"></div>
+                <div class="stat-info">
+                    <h3>Current Level</h3>
+                    <p class="stat-value">8</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon rank"></div>
+                <div class="stat-info">
+                    <h3>Global Rank</h3>
+                    <p class="stat-value">#1,243</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="marketplace-preview">
+        <div class="section-header">
+            <h2>HOT IN <span class="highlight">MARKETPLACE</span></h2>
+            <a href="#marketplace" class="view-all">VIEW ALL</a>
+        </div>
+        <div class="marketplace-items">
+            <div class="market-item">
+                <div class="item-image">
+                    <img src="https://i.imgur.com/X4TDjOI.png" alt="Premium Challenge Pack">
+                </div>
+                <h3>Premium Challenge Pack</h3>
+                <p class="item-description">Exclusive high-reward challenges for 7 days</p>
+                <div class="item-price">25 CHC</div>
+                <button class="buy-button">BUY NOW</button>
+            </div>
+            <div class="market-item">
+                <div class="item-image">
+                    <img src="https://i.imgur.com/5YrDTX6.png" alt="Streak Shield">
+                </div>
+                <h3>Streak Shield</h3>
+                <p class="item-description">Protect your streak for one missed day</p>
+                <div class="item-price">15 CHC</div>
+                <button class="buy-button">BUY NOW</button>
+            </div>
+            <div class="market-item">
+                <div class="item-image">
+                    <img src="https://i.imgur.com/pQ1UCjK.png" alt="Neon Avatar Frame">
+                </div>
+                <h3>Neon Avatar Frame</h3>
+                <p class="item-description">Limited edition profile enhancement</p>
+                <div class="item-price">50 CHC</div>
+                <button class="buy-button">BUY NOW</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script type="module">
+    import { getCurrentUser, getProfile, getTodayChallenge, signOut, generateChallengeForUser, completeChallenge } from './supabase.js';
+    
+    document.addEventListener('DOMContentLoaded', async function() {
+        // Update the Get Started button to use hash navigation
+        const getStartedBtn = document.getElementById('get-started-btn');
+        if (getStartedBtn) {
+            getStartedBtn.addEventListener('click', () => {
+                window.location.hash = '#login';
+            });
+        }
+        
+        // Try to get the current user but don't hide content if it fails
+        try {
+            const { data: currentUser, error } = await getCurrentUser();
+            
+            if (currentUser && !error) {
+                // User is logged in
+                if (getStartedBtn) {
+                    getStartedBtn.style.display = 'none';
+                }
+                
+                // Load user profile and data
+                await loadUserData(currentUser.id);
+                
+                // Load today's challenge
+                await loadTodayChallenge(currentUser.id);
+            }
+        } catch (error) {
+            console.log('Not logged in or Supabase not configured yet');
+        }
+        
+        // Setup challenge buttons
+        if (typeof setupChallengeButtons === 'function') {
+            setupChallengeButtons();
+        }
+        
+        // Update timer if function exists
+        if (typeof updateTimer === 'function') {
+            updateTimer();
+        }
+    });
+    
+    // Load user profile data
+    async function loadUserData(userId) {
+        try {
+            const { data: profile, error } = await getProfile(userId);
+            
+            if (profile && !error) {
+                // Update stats if available
+                if (profile.streak_count) {
+                    document.querySelector('.stats-container .stat-card:nth-child(1) .stat-value').textContent = `${profile.streak_count} Days`;
+                }
+                
+                if (profile.level) {
+                    document.querySelector('.stats-container .stat-card:nth-child(3) .stat-value').textContent = profile.level;
+                }
+            }
+        } catch (error) {
+            console.log('Error loading user data:', error);
+        }
+    }
+    
+    // Load today's challenge
+    async function loadTodayChallenge(userId) {
+        try {
+            const { data: challenge, error } = await getTodayChallenge(userId);
+            
+            if (challenge && !error && challenge.challenge) {
+                const challengeCard = document.querySelector('.challenge-card');
+                const typeElement = challengeCard.querySelector('.challenge-type');
+                const titleElement = challengeCard.querySelector('h3');
+                const descElement = challengeCard.querySelector('p');
+                const xpElement = challengeCard.querySelector('.reward-value:nth-child(1)');
+                const tokenElement = challengeCard.querySelector('.reward-value:nth-child(2)');
+                
+                typeElement.textContent = challenge.challenge.type;
+                typeElement.className = `challenge-type ${challenge.challenge.type.toLowerCase()}`;
+                titleElement.textContent = challenge.challenge.title;
+                descElement.textContent = challenge.challenge.description;
+                xpElement.textContent = `${challenge.challenge.xp_reward} XP`;
+                tokenElement.textContent = `${challenge.challenge.token_reward} CHC`;
+                
+                // Update button state if challenge already accepted
+                if (challenge.status !== 'pending') {
+                    const acceptButton = challengeCard.querySelector('.action-button.accept');
+                    const replaceButton = challengeCard.querySelector('.action-button.replace');
+                    
+                    acceptButton.textContent = 'ACCEPTED!';
+                    acceptButton.disabled = true;
+                    acceptButton.style.background = '#00ff88';
+                    replaceButton.disabled = true;
+                }
+            }
+        } catch (error) {
+            console.log('Error loading today\'s challenge:', error);
+        }
+    }
+
+    // Initialize daily challenge timer
+    function updateTimer() {
+        const now = new Date();
+        const endOfDay = new Date();
+        endOfDay.setHours(23, 59, 59, 999);
+        
+        const timeRemaining = endOfDay - now;
+        const hours = Math.floor(timeRemaining / (1000 * 60 * 60));
+        const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+        
+        const timerElement = document.querySelector('.time-remaining');
+        if (timerElement) {
+            timerElement.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        setTimeout(updateTimer, 1000);
+    }
+    
+    // Set up challenge buttons
+    function setupChallengeButtons() {
+        const acceptButton = document.getElementById('accept-challenge');
+        const replaceButton = document.getElementById('replace-challenge');
+        
+        if (acceptButton) {
+            acceptButton.addEventListener('click', async function() {
+                const userId = await getUserId();
+                if (!userId) {
+                    showNotification('Please log in to accept challenges', 'error');
+                    window.location.hash = '#login';
+                    return;
+                }
+                
+                try {
+                    acceptButton.classList.add('loading');
+                    acceptButton.disabled = true;
+                    
+                    // In a real app, this would update the database
+                    // For demo purposes, we'll just show success and update UI
+                    showNotification('Challenge accepted! Complete it by the end of the day.', 'success');
+                    
+                    // Change button to "Mark Complete"
+                    setTimeout(() => {
+                        acceptButton.classList.remove('loading');
+                        acceptButton.disabled = false;
+                        acceptButton.innerHTML = '<span class="button-text">Mark Complete</span><span class="button-loader"></span>';
+                        acceptButton.classList.remove('accept');
+                        acceptButton.classList.add('complete');
+                        
+                        // Update the event listener for the new state
+                        acceptButton.removeEventListener('click', arguments.callee);
+                        acceptButton.addEventListener('click', handleMarkComplete);
+                    }, 1000);
+                } catch (error) {
+                    console.error('Error accepting challenge:', error);
+                    showNotification('Failed to accept challenge', 'error');
+                    acceptButton.classList.remove('loading');
+                    acceptButton.disabled = false;
+                }
+            });
+        }
+        
+        if (replaceButton) {
+            replaceButton.addEventListener('click', async function() {
+                const userId = await getUserId();
+                if (!userId) {
+                    showNotification('Please log in to get challenges', 'error');
+                    window.location.hash = '#login';
+                    return;
+                }
+                
+                try {
+                    replaceButton.classList.add('loading');
+                    replaceButton.disabled = true;
+                    acceptButton.disabled = true;
+                    
+                    // In a real app, this would fetch a new challenge from the database
+                    // For demo purposes, we'll simulate with a timeout
+                    setTimeout(() => {
+                        // Update challenge details (just an example)
+                        const challengeTitles = [
+                            "30-Minute Focused Reading",
+                            "100 Push-ups Challenge",
+                            "Learn 5 New Words in a Foreign Language",
+                            "Meditate for 15 Minutes",
+                            "Cold Shower Challenge"
+                        ];
+                        
+                        const challengeTypes = ["MENTAL", "PHYSICAL", "GROWTH", "MENTAL", "PHYSICAL"];
+                        const challengeRewards = [15, 25, 20, 15, 30];
+                        
+                        const randomIndex = Math.floor(Math.random() * challengeTitles.length);
+                        
+                        document.querySelector('.challenge-title').textContent = challengeTitles[randomIndex];
+                        
+                        const typeElement = document.querySelector('.challenge-type');
+                        if (typeElement) {
+                            typeElement.textContent = challengeTypes[randomIndex];
+                            typeElement.className = 'challenge-type ' + challengeTypes[randomIndex].toLowerCase();
+                        }
+                        
+                        const rewardElement = document.querySelector('.reward-value');
+                        if (rewardElement) {
+                            rewardElement.textContent = challengeRewards[randomIndex];
+                        }
+                        
+                        // Reset buttons
+                        replaceButton.classList.remove('loading');
+                        replaceButton.disabled = false;
+                        acceptButton.disabled = false;
+                        acceptButton.innerHTML = '<span class="button-text">Accept Challenge</span><span class="button-loader"></span>';
+                        acceptButton.classList.add('accept');
+                        acceptButton.classList.remove('complete');
+                        
+                        showNotification('New challenge generated!', 'success');
+                    }, 1500);
+                } catch (error) {
+                    console.error('Error replacing challenge:', error);
+                    showNotification('Failed to get a new challenge', 'error');
+                    replaceButton.classList.remove('loading');
+                    replaceButton.disabled = false;
+                    acceptButton.disabled = false;
+                }
+            });
+        }
+    }
+    
+    async function handleMarkComplete() {
+        const acceptButton = document.getElementById('accept-challenge');
+        const userId = await getUserId();
+        
+        try {
+            acceptButton.classList.add('loading');
+            acceptButton.disabled = true;
+            
+            // Simulate API call for completing challenge
+            setTimeout(() => {
+                showNotification('Challenge completed! You earned CHC tokens.', 'success');
+                
+                // Update the CHC balance
+                const balanceElement = document.querySelector('.balance-amount');
+                if (balanceElement) {
+                    const currentBalance = parseInt(balanceElement.textContent, 10) || 0;
+                    const reward = parseInt(document.querySelector('.reward-value')?.textContent, 10) || 20;
+                    balanceElement.textContent = currentBalance + reward;
+                }
+                
+                // Reset button
+                acceptButton.classList.remove('loading');
+                acceptButton.disabled = true; // Keep disabled as challenge is completed
+                acceptButton.innerHTML = '<span class="button-text">Completed!</span>';
+                acceptButton.style.backgroundColor = '#4CAF50';
+                acceptButton.style.cursor = 'default';
+            }, 1500);
+        } catch (error) {
+            console.error('Error completing challenge:', error);
+            showNotification('Failed to complete challenge', 'error');
+            acceptButton.classList.remove('loading');
+            acceptButton.disabled = false;
+        }
+    }
+    
+    async function getUserId() {
+        try {
+            const { data, error } = await getCurrentUser();
+            if (error) throw error;
+            return data?.id;
+        } catch (error) {
+            console.error('Error getting user ID:', error);
+            return null;
+        }
+    }
+    
+    function showNotification(message, type = 'info') {
+        // Check if we have the global notification function
+        if (typeof window.showNotification === 'function') {
+            window.showNotification(message, type);
+        } else {
+            // Fallback to simple alert
+            alert(message);
+        }
+    }
+    
+    // Add neon flicker effect for cyberpunk feel
+    function addNeonFlickerEffect() {
+        const neonElements = document.querySelectorAll('.highlight, .challenge-type, .timer, .reward-value');
+        
+        neonElements.forEach(element => {
+            // Random flicker
+            setInterval(() => {
+                if (Math.random() > 0.97) {
+                    element.style.opacity = '0.7';
+                    setTimeout(() => {
+                        element.style.opacity = '1';
+                    }, 100);
+                }
+            }, 2000);
+        });
+    }
+    
+    // Export functions for use in global pageInitializers
+    window.updateTimer = updateTimer;
+    window.setupChallengeButtons = setupChallengeButtons;
+    window.addNeonFlickerEffect = addNeonFlickerEffect;
+    
+    // Initialize when this script loads
+    document.addEventListener('DOMContentLoaded', () => {
+        updateTimer();
+        setupChallengeButtons();
+        addNeonFlickerEffect();
+    });
+</script> 

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Challenges - ChalengerAI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .group-header {
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .group-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0f3, #0ff);
+        }
+        
+        .group-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin: 0 0 15px 0;
+            font-size: 2.2rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        .group-header p {
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .group-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+        
+        .group-tab {
+            padding: 10px 20px;
+            background: rgba(20, 20, 30, 0.5);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 5px 5px 0 0;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .group-tab.active {
+            background: rgba(0, 255, 255, 0.2);
+            color: #fff;
+            border-color: rgba(0, 255, 255, 0.4);
+        }
+        
+        .group-tab:hover:not(.active) {
+            background: rgba(20, 20, 30, 0.8);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .group-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .group-card {
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .group-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 255, 255, 0.5);
+        }
+        
+        .group-card-header {
+            position: relative;
+            height: 120px;
+            overflow: hidden;
+            background: linear-gradient(45deg, rgba(0, 150, 150, 0.7), rgba(0, 80, 100, 0.7));
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .group-card-header img {
+            display: none;
+        }
+        
+        .group-card-header.physical {
+            background: linear-gradient(45deg, rgba(0, 150, 80, 0.7), rgba(0, 100, 50, 0.7));
+        }
+        
+        .group-card-header.mental {
+            background: linear-gradient(45deg, rgba(80, 0, 150, 0.7), rgba(50, 0, 100, 0.7));
+        }
+        
+        .group-card-header.growth {
+            background: linear-gradient(45deg, rgba(150, 80, 0, 0.7), rgba(100, 50, 0, 0.7));
+        }
+        
+        .group-type {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #0ff;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .group-content {
+            padding: 20px;
+        }
+        
+        .group-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin: 0 0 10px 0;
+            font-size: 1.3rem;
+        }
+        
+        .group-meta {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .group-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .group-progress {
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(15, 15, 25, 0.7);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0f3, #0ff);
+            border-radius: 4px;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+        }
+        
+        .group-members {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .group-avatars {
+            display: flex;
+            margin-right: 10px;
+        }
+        
+        .group-avatar {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid rgba(20, 20, 30, 0.7);
+            overflow: hidden;
+            margin-left: -8px;
+        }
+        
+        .group-avatar:first-child {
+            margin-left: 0;
+        }
+        
+        .group-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .group-member-count {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+        
+        .group-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .group-action {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            border-radius: 5px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .join-action {
+            background: linear-gradient(90deg, #0f3, #0ff);
+            color: #111;
+        }
+        
+        .details-action {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #0ff;
+        }
+        
+        .group-action:hover {
+            transform: translateY(-2px);
+        }
+        
+        .create-group-button {
+            background: linear-gradient(90deg, #0f3, #0ff);
+            color: #111;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto 40px;
+        }
+        
+        .create-group-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .group-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .group-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">CHALENGER<span class="highlight">.AI</span></span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenges.html">Challenges</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div class="chc-balance">
+                    <span class="currency-icon">CHC</span>
+                    <span class="balance-amount">127</span>
+                </div>
+                <div class="user-avatar" id="profile-dropdown-trigger">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                    <div class="profile-dropdown">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" id="logout-button">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="group-header">
+                <h1>GROUP <span style="color: #0ff;">CHALLENGES</span></h1>
+                <p>Join forces with other challengers or create your own group to tackle challenges together. Collaborate, compete, and hold each other accountable to achieve more.</p>
+            </div>
+            
+            <div class="group-tabs">
+                <div class="group-tab active">All Groups</div>
+                <div class="group-tab">My Groups</div>
+                <div class="group-tab">Trending</div>
+                <div class="group-tab">New</div>
+                <div class="group-tab">Completed</div>
+            </div>
+            
+            <div class="group-grid">
+                <div class="group-card">
+                    <div class="group-card-header physical">
+                        <div class="group-type">Physical</div>
+                    </div>
+                    <div class="group-content">
+                        <h3 class="group-title">30-Day Fitness Challenge</h3>
+                        <div class="group-meta">
+                            <span>Started 5 days ago</span>
+                            <span>25 days left</span>
+                        </div>
+                        <p class="group-description">Join our group for a month of daily exercise challenges designed to build strength and endurance.</p>
+                        <div class="group-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 16%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>5/30 days completed</span>
+                                <span>16%</span>
+                            </div>
+                        </div>
+                        <div class="group-members">
+                            <div class="group-avatars">
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=1" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=2" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=3" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=4" alt="Member">
+                                </div>
+                            </div>
+                            <div class="group-member-count">42 members</div>
+                        </div>
+                        <div class="group-actions">
+                            <div class="group-action join-action">JOIN</div>
+                            <div class="group-action details-action">DETAILS</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group-card">
+                    <div class="group-card-header mental">
+                        <div class="group-type">Mental</div>
+                    </div>
+                    <div class="group-content">
+                        <h3 class="group-title">Meditation Masters</h3>
+                        <div class="group-meta">
+                            <span>Started 10 days ago</span>
+                            <span>20 days left</span>
+                        </div>
+                        <p class="group-description">Daily meditation practice to reduce stress and improve focus. Join our community of mindfulness practitioners.</p>
+                        <div class="group-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 33%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>10/30 days completed</span>
+                                <span>33%</span>
+                            </div>
+                        </div>
+                        <div class="group-members">
+                            <div class="group-avatars">
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=5" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=6" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=7" alt="Member">
+                                </div>
+                            </div>
+                            <div class="group-member-count">28 members</div>
+                        </div>
+                        <div class="group-actions">
+                            <div class="group-action join-action">JOIN</div>
+                            <div class="group-action details-action">DETAILS</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group-card">
+                    <div class="group-card-header growth">
+                        <div class="group-type">Growth</div>
+                    </div>
+                    <div class="group-content">
+                        <h3 class="group-title">Code Every Day</h3>
+                        <div class="group-meta">
+                            <span>Started 15 days ago</span>
+                            <span>75 days left</span>
+                        </div>
+                        <p class="group-description">Commit to coding for at least 30 minutes every day for 90 days. Build your skills and portfolio together.</p>
+                        <div class="group-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 17%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>15/90 days completed</span>
+                                <span>17%</span>
+                            </div>
+                        </div>
+                        <div class="group-members">
+                            <div class="group-avatars">
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=8" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=9" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=10" alt="Member">
+                                </div>
+                            </div>
+                            <div class="group-member-count">56 members</div>
+                        </div>
+                        <div class="group-actions">
+                            <div class="group-action join-action">JOIN</div>
+                            <div class="group-action details-action">DETAILS</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group-card">
+                    <div class="group-card-header growth">
+                        <div class="group-type">Growth</div>
+                    </div>
+                    <div class="group-content">
+                        <h3 class="group-title">Early Risers Club</h3>
+                        <div class="group-meta">
+                            <span>Starting in 2 days</span>
+                            <span>31 days total</span>
+                        </div>
+                        <p class="group-description">Wake up at 5:30 AM for 30 days straight. Develop a powerful morning routine to transform your productivity.</p>
+                        <div class="group-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>Not started yet</span>
+                                <span>18 joined</span>
+                            </div>
+                        </div>
+                        <div class="group-members">
+                            <div class="group-avatars">
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=11" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=12" alt="Member">
+                                </div>
+                            </div>
+                            <div class="group-member-count">18 members</div>
+                        </div>
+                        <div class="group-actions">
+                            <div class="group-action join-action">JOIN</div>
+                            <div class="group-action details-action">DETAILS</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group-card">
+                    <div class="group-card-header mental">
+                        <div class="group-type">Mental</div>
+                    </div>
+                    <div class="group-content">
+                        <h3 class="group-title">Gratitude Journal</h3>
+                        <div class="group-meta">
+                            <span>Started 7 days ago</span>
+                            <span>23 days left</span>
+                        </div>
+                        <p class="group-description">Write down three things you're grateful for every day. Share your journey of positivity with the group.</p>
+                        <div class="group-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 23%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>7/30 days completed</span>
+                                <span>23%</span>
+                            </div>
+                        </div>
+                        <div class="group-members">
+                            <div class="group-avatars">
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=13" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=14" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=15" alt="Member">
+                                </div>
+                            </div>
+                            <div class="group-member-count">32 members</div>
+                        </div>
+                        <div class="group-actions">
+                            <div class="group-action join-action">JOIN</div>
+                            <div class="group-action details-action">DETAILS</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group-card">
+                    <div class="group-card-header physical">
+                        <div class="group-type">Physical</div>
+                    </div>
+                    <div class="group-content">
+                        <h3 class="group-title">Water Challenge</h3>
+                        <div class="group-meta">
+                            <span>Started 3 days ago</span>
+                            <span>11 days left</span>
+                        </div>
+                        <p class="group-description">Drink 2 liters of water every day for two weeks. Track your hydration and feel the benefits together.</p>
+                        <div class="group-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 21%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>3/14 days completed</span>
+                                <span>21%</span>
+                            </div>
+                        </div>
+                        <div class="group-members">
+                            <div class="group-avatars">
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=16" alt="Member">
+                                </div>
+                                <div class="group-avatar">
+                                    <img src="https://i.pravatar.cc/150?img=17" alt="Member">
+                                </div>
+                            </div>
+                            <div class="group-member-count">24 members</div>
+                        </div>
+                        <div class="group-actions">
+                            <div class="group-action join-action">JOIN</div>
+                            <div class="group-action details-action">DETAILS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="create-group-button">CREATE NEW GROUP</button>
+        </main>
+        
+        <footer>
+            <div class="ai-chat-button">
+                <span class="ai-icon">AI</span>
+                <span class="chat-text">Chat with AI Assistant</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="copyright">
+                © 2023 Chalenger.AI - All rights reserved
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="pages.js"></script>
+    <script src="components/ai-chat-modal.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // User avatar dropdown
+            const profileDropdownTrigger = document.getElementById('profile-dropdown-trigger');
+            profileDropdownTrigger.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+            
+            // Close dropdown when clicking elsewhere
+            document.addEventListener('click', function(e) {
+                if (!profileDropdownTrigger.contains(e.target)) {
+                    profileDropdownTrigger.classList.remove('active');
+                }
+            });
+            
+            // Tab switching
+            const tabs = document.querySelectorAll('.group-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // In a real app, would filter groups based on selected tab
+                    const tabName = this.textContent;
+                    console.log(`Selected tab: ${tabName}`);
+                    
+                    // Simulate filtering (would be replaced with actual filtering)
+                    if (typeof showNotification === 'function') {
+                        showNotification(`Showing ${tabName.toLowerCase()} group challenges`, 'info');
+                    }
+                });
+            });
+            
+            // Join group functionality
+            const joinButtons = document.querySelectorAll('.join-action');
+            joinButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const groupCard = this.closest('.group-card');
+                    const groupTitle = groupCard.querySelector('.group-title').textContent;
+                    
+                    // Update button
+                    this.textContent = 'JOINED';
+                    this.style.background = 'rgba(0, 255, 0, 0.3)';
+                    this.style.color = '#fff';
+                    
+                    // Show notification
+                    if (typeof showNotification === 'function') {
+                        showNotification(`You've joined the "${groupTitle}" group challenge!`, 'success');
+                    } else {
+                        // Fallback notification function if the one from pages.js isn't available
+                        alert(`You've joined the "${groupTitle}" group challenge!`);
+                    }
+                });
+            });
+            
+            // Details button functionality
+            const detailsButtons = document.querySelectorAll('.details-action');
+            detailsButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const groupCard = this.closest('.group-card');
+                    const groupTitle = groupCard.querySelector('.group-title').textContent;
+                    
+                    // In a real app, would navigate to a detailed view of the group
+                    alert(`Viewing details for "${groupTitle}" - This would navigate to a detailed group page in the full implementation.`);
+                });
+            });
+            
+            // Create group button
+            const createGroupButton = document.querySelector('.create-group-button');
+            if (createGroupButton) {
+                createGroupButton.addEventListener('click', function() {
+                    // In a real app, would open a modal or navigate to group creation page
+                    alert('Creating a new group challenge - This would open a creation form in the full implementation.');
+                });
+            }
+        });
+    </script>
+</body>
+</html> 
